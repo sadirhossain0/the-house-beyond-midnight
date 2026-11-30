@@ -31,6 +31,7 @@ static func euler(rot: Vector3) -> Basis:
 
 # ------------------------------------------------------------------------------- geometry
 func add_static(mesh: Mesh, m: Variant, xform: Transform3D, shadow := true) -> void:
+	if xform.basis.determinant() < 0.0: mesh = MeshKit.flipped(mesh)   # merging ignores mirroring
 	var material := mat(m)
 	var key := "%d:%d:%s" % [target.get_instance_id(), material.get_instance_id(), shadow]
 	if not _batches.has(key):
@@ -76,6 +77,53 @@ func lathe(points: Array, m: Variant, pos: Vector3, rot := Vector3.ZERO, scl := 
 func quad(w: float, h: float, m: Variant, pos: Vector3, rot := Vector3.ZERO, opts := {}) -> Variant:
 	return _place(MeshKit.quad(w, h), m, pos, rot, Vector3.ONE, opts)
 
+# ------------------------------------------------------------------------------- wear decals
+## Project a decal onto whatever surface faces `normal` at `pos`, w x h across that surface (the
+## texture's top edge points up, or along -Z on floors and ceilings). Characters are on their own
+## visual layer, so a stain never paints someone walking through it.
+func decal(tex: String, pos: Vector3, normal: Vector3, w: float, h: float, o := {}) -> Decal:
+	var n := normal.normalized()
+	var x := Vector3.UP.cross(n).normalized() if absf(n.y) < 0.9 else Vector3.RIGHT
+	var d := Decal.new()
+	d.texture_albedo = load("res://assets/textures/generated/" + tex + ".png")
+	d.size = Vector3(w, o.get("depth", 0.4), h)
+	d.transform = Transform3D(Basis(x, n, x.cross(n)).rotated(n, o.get("spin", 0.0)), pos)
+	d.modulate = Color(1, 1, 1, o.get("strength", 1.0))
+	d.albedo_mix = 1.0
+	d.normal_fade = o.get("normal_fade", 0.45)
+	d.upper_fade = 0.25; d.lower_fade = 0.25
+	d.cull_mask = 1
+	d.distance_fade_enabled = true; d.distance_fade_begin = o.get("fade", 26.0); d.distance_fade_length = 8.0
+	(o.get("parent", wear_parent()) as Node3D).add_child(d)
+	return d
+
+## Where wear belongs: in a room that also exists in the past, only its present ("Now") state.
+func wear_parent() -> Node3D:
+	return room.state_now if tag == "common" and room.state_now != null else target
+
+## Thirty years of the stopped house on one wall: damp rising behind the skirting and rain
+## running down from the cornice, placed between openings, the same every time the house is built.
+func _wall_wear(rng: RandomNumberGenerator, runs: Callable, at: Callable, start: float, nrm: Vector3, y0: float, H: float, cornice_h: float) -> void:
+	for pc in runs.call(y0, 1.0, true):
+		var l: float = pc[1] - pc[0]
+		if l < 1.4: continue
+		var count := int(floor(l / 5.5 + rng.randf()))
+		for i in count:
+			var w := minf(rng.randf_range(1.3, 2.8), l - 0.2)
+			var c: float = start + pc[0] + rng.randf_range(w * 0.5, l - w * 0.5)
+			var h := rng.randf_range(0.55, 1.05)
+			decal("decal_damp", at.call(c, y0 + h * 0.5 - 0.03, 0.0), nrm, w, h, {"strength": rng.randf_range(0.6, 1.0)})
+	var top := y0 + H - cornice_h
+	for pc in runs.call(top - 2.6, 2.6, true):
+		var l: float = pc[1] - pc[0]
+		if l < 1.2 or rng.randf() < 0.35: continue
+		var count := int(floor(l / 9.0 + rng.randf() * 0.8))
+		for i in count:
+			var w := minf(rng.randf_range(0.8, 1.6), l - 0.2)
+			var c: float = start + pc[0] + rng.randf_range(w * 0.5, l - w * 0.5)
+			var h := rng.randf_range(1.6, minf(3.2, H * 0.6))
+			decal("decal_streak", at.call(c, top + 0.12 - h * 0.5, 0.0), nrm, w, h, {"strength": rng.randf_range(0.55, 0.95)})
+
 # ------------------------------------------------------------------------------- physics
 func _body(floor_surface := "") -> StaticBody3D:
 	var key := tag if floor_surface == "" else "%s:%s" % [tag, floor_surface]
@@ -110,9 +158,16 @@ func floor_rect(x0: float, z0: float, x1: float, z1: float, y: float, m: Variant
 	if visual: add_static(MeshKit.box(Vector3(w, 0.1, d)), m, Transform3D(Basis(), Vector3((x0 + x1) * 0.5, y - 0.05, (z0 + z1) * 0.5)))
 	collider(Vector3((x0 + x1) * 0.5, y - 0.25, (z0 + z1) * 0.5), Vector3(w, 0.5, d), Basis(), surface if surface != "" else room.surface)
 
-func ceiling(x0: float, z0: float, x1: float, z1: float, y: float, m: Variant) -> void:
+func ceiling(x0: float, z0: float, x1: float, z1: float, y: float, m: Variant, wear := true) -> void:
 	add_static(MeshKit.box(Vector3(x1 - x0, 0.12, z1 - z0)), m, Transform3D(Basis(), Vector3((x0 + x1) * 0.5, y + 0.06, (z0 + z1) * 0.5)), true)
 	collider(Vector3((x0 + x1) * 0.5, y + 0.3, (z0 + z1) * 0.5), Vector3(x1 - x0, 0.5, z1 - z0))
+	if wear:   # tide-marked water rings where the roof has let the rain in
+		var rng := RandomNumberGenerator.new(); rng.seed = hash([x0, z0, x1, z1, y])
+		var area := (x1 - x0) * (z1 - z0)
+		for i in clampi(int(area / 45.0 + rng.randf()), 1, 5):
+			var r := rng.randf_range(0.9, 2.4)
+			var p := Vector3(rng.randf_range(x0 + r, maxf(x0 + r, x1 - r)), y, rng.randf_range(z0 + r, maxf(z0 + r, z1 - r)))
+			decal("decal_water", p, Vector3.DOWN, r * 2.0, r * 2.0 * rng.randf_range(0.8, 1.2), {"depth": 0.3, "spin": rng.randf() * TAU, "strength": rng.randf_range(0.65, 1.0)})
 
 ## Sloped walkable slab for stairs, rising from y0 at (axis start) to y1.
 func ramp(x0: float, z0: float, x1: float, z1: float, y0: float, y1: float, axis := "z", surface := "carpet") -> void:
@@ -166,9 +221,14 @@ func wall(ax: float, az: float, bx: float, bz: float, o := {}) -> void:
 			collider(pos2, size2)
 		cur = b
 	seg.call(cur, length, y0, y0 + H, true)
-	# interior trim: skirting, wainscot + dado rail, picture rail, cornice
+	# interior joinery and plasterwork, swept from period profiles (see Mouldings): skirting,
+	# panelled wainscot under a chair rail, picture rail, and a crown cornice sized to the room
 	var inner := fixed + n * 0.001
-	var trim := func(yy: float, hh: float, depth: float, tm: Variant, skip_openings: bool) -> void:
+	var face := Basis(Vector3.UP, (0.0 if n > 0.0 else PI) if along_x else (PI * 0.5 if n > 0.0 else -PI * 0.5))
+	var at := func(c: float, yy: float, out: float) -> Vector3:
+		return Vector3(c, yy, inner + n * out) if along_x else Vector3(inner + n * out, yy, c)
+	# runs of wall between the openings that cut through the band [yy, yy + hh]
+	var runs := func(yy: float, hh: float, skip_openings: bool) -> Array:
 		var pieces: Array = []
 		var c0 := 0.0
 		if skip_openings:
@@ -177,22 +237,54 @@ func wall(ax: float, az: float, bx: float, bz: float, o := {}) -> void:
 				if yy < y0 + py + p.h and yy + hh > y0 + py:
 					pieces.append([c0, p.at - p.w * 0.5]); c0 = p.at + p.w * 0.5
 		pieces.append([c0, length])
-		for pc in pieces:
-			if pc[1] - pc[0] < 0.01: continue
-			var l: float = pc[1] - pc[0]; var c: float = start + (pc[0] + pc[1]) * 0.5
-			var size := Vector3(l, hh, depth) if along_x else Vector3(depth, hh, l)
-			var pos := Vector3(c, yy + hh * 0.5, inner + n * depth * 0.5) if along_x else Vector3(inner + n * depth * 0.5, yy + hh * 0.5, c)
-			add_static(MeshKit.box(size), tm, Transform3D(Basis(), pos), false)
+		return pieces.filter(func(pc): return pc[1] - pc[0] >= 0.01)
+	var trim := func(yy: float, prof: PackedVector2Array, pkey: String, tm: Variant, skip_openings: bool, out: float) -> void:
+		var hh: float = prof[prof.size() - 1].x
+		for pc in runs.call(yy, hh, skip_openings):
+			var l: float = pc[1] - pc[0]
+			var mesh := MeshKit.sweep(prof, Mouldings.run(l), false, pkey)
+			add_static(mesh, tm, Transform3D(face, at.call(start + (pc[0] + pc[1]) * 0.5, yy, out)), false)
+	var board := 0.0
 	if o.has("wainscot"):
 		var wh: float = o.wainscot.get("h", 1.2)
-		trim.call(y0, wh, 0.035, o.wainscot.get("mat", "wainscot"), true)
-		trim.call(y0 + wh - 0.03, 0.07, 0.07, o.get("rail_mat", "walnut"), true)
-	if o.get("skirting", true): trim.call(y0, 0.2, 0.045, o.get("skirt_mat", "walnut"), true)
-	if o.has("picture"): trim.call(y0 + o.picture, 0.05, 0.035, o.get("picture_mat", "gilt_dull"), true)
+		var wm: Variant = o.wainscot.get("mat", "wainscot")
+		board = 0.02
+		for pc in runs.call(y0, wh, true):
+			var l: float = pc[1] - pc[0]; var c: float = start + (pc[0] + pc[1]) * 0.5
+			var size := Vector3(l, wh, board) if along_x else Vector3(board, wh, l)
+			add_static(MeshKit.box(size), wm, Transform3D(Basis(), at.call(c, y0 + wh * 0.5, board * 0.5)), false)
+			_wainscot_panels(l, wh, o.wainscot.get("frame_mat", wm), wm, Transform3D(face, at.call(c, y0, board)))
+		trim.call(y0 + wh - 0.045, Mouldings.chair_rail(), Mouldings.key("chair"), o.get("rail_mat", "walnut"), true, board)
+	if o.get("skirting", true):
+		trim.call(y0, Mouldings.skirting(), Mouldings.key("skirting"), o.get("skirt_mat", "walnut"), true, board)
+	if o.has("picture"):
+		trim.call(y0 + o.picture, Mouldings.picture_rail(), Mouldings.key("picture"), o.get("picture_mat", "gilt_dull"), true, 0.0)
+	var cornice_h := 0.0
 	if o.get("cornice", true):
-		trim.call(y0 + H - 0.24, 0.24, 0.13, o.get("cornice_mat", "plaster_moulding"), false)
-		trim.call(y0 + H - 0.32, 0.07, 0.2, o.get("cornice_mat", "plaster_moulding"), false)
-		trim.call(y0 + H - 0.08, 0.08, 0.26, o.get("cornice_mat", "plaster_moulding"), false)
+		var k := clampf(H / 4.5, 0.8, 1.9)
+		cornice_h = 0.34 * k
+		trim.call(y0 + H - cornice_h, Mouldings.cornice(k), Mouldings.key("cornice", k), o.get("cornice_mat", "plaster_moulding"), false, 0.0)
+	if o.get("wear", o.get("skirting", true)):
+		var rng := RandomNumberGenerator.new(); rng.seed = hash([ax, az, bx, bz, y0])
+		var nrm := Vector3(0, 0, n) if along_x else Vector3(n, 0, 0)
+		_wall_wear(rng, runs, at, start, nrm, y0, H, cornice_h)
+
+## Raised-and-fielded panels on a run of wainscot l long and wh tall: a bolection moulding frames
+## each bevelled field. `base` places the run's centre at floor level on the wainscot's face.
+func _wainscot_panels(l: float, wh: float, frame_m: Variant, field_m: Variant, base: Transform3D) -> void:
+	var bottom := 0.32; var top := wh - 0.16
+	var ph := top - bottom
+	if ph < 0.3 or l < 0.5: return
+	var n := maxi(1, int(round(l / 0.95)))
+	var pw := l / n
+	var iw := pw - 0.24
+	if iw < 0.2: return
+	var frame_mesh := MeshKit.sweep(Mouldings.panel(), Mouldings.rect(iw, ph), true, Mouldings.key("panel"))
+	var field := MeshKit.raised_panel(iw, ph, minf(0.06, iw * 0.2), 0.014)
+	for i in n:
+		var xf := base * Transform3D(Basis(), Vector3(-l * 0.5 + pw * (i + 0.5), bottom + ph * 0.5, 0))
+		add_static(frame_mesh, frame_m, xf, false)
+		add_static(field, field_m, xf, false)
 
 # ------------------------------------------------------------------------------- lighting
 ## A pooled-style light: OmniLight3D managed by the LightManager, plus halo and optional flame.

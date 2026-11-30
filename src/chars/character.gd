@@ -133,6 +133,10 @@ static func create(id: String, costume_id := "", look_override := "") -> Charact
 	c._load_model()
 	return c
 
+## Characters (and what they carry) render on their own visual layer, so the wear decals on the
+## estate's walls and floors never stain someone walking past them.
+const VISUAL_LAYER := 2
+
 func _load_model() -> void:
 	var ps: PackedScene = load(Cast.model_path(model_name))
 	model = ps.instantiate()
@@ -140,6 +144,7 @@ func _load_model() -> void:
 	skel = model.find_children("*", "Skeleton3D", true, false)[0]
 	for mi in skel.find_children("*", "MeshInstance3D", true, false):
 		var m: MeshInstance3D = mi
+		m.layers = VISUAL_LAYER
 		meshes.append(m)
 		if m.name.begins_with("Mouth_"): mouths[m.name.substr(6)] = m
 		elif m.name != "Body": props[m.name] = m
@@ -233,6 +238,13 @@ func _material_for(src: Material, quality: String) -> Material:
 					if nt:
 						b.normal_enabled = true; b.normal_texture = nt; b.normal_scale = 0.7
 						b.uv1_scale = Vector3(1.6, 1.6, 1.6)
+				var pattern := _pattern_for(model_name, mname)
+				if pattern != "":
+					b.detail_enabled = true
+					b.detail_albedo = load("res://assets/textures/generated/" + pattern + ".png")
+					b.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+					b.detail_uv_layer = BaseMaterial3D.DETAIL_UV_1
+					b.uv1_scale = Vector3(1.6, 1.6, 1.6)
 				if mname == "skin" and quality in ["high", "ultra"]:
 					b.subsurf_scatter_enabled = true; b.subsurf_scatter_strength = 0.35
 				if mname.begins_with("hair"):
@@ -240,6 +252,31 @@ func _material_for(src: Material, quality: String) -> Material:
 				out = b
 	_mat_cache[key] = out
 	return out
+
+## Woven patterns, multiplied over each costume's own colour. Chosen per character from who they
+## are: Avery's field coat is a working tweed; the Host's waistcoat is cut from the same damask
+## as the house's wallpaper; Edmund Ashcombe wears it too; the Porter's cuffs and cap band are gold
+## braid; the ladies' gowns are crushed velvet; the nightcap outfit is striped pyjamas.
+const PATTERNS := {
+	"avery_fieldcoat": {"cloth_main": "fabric_tweed", "cloth_second": "fabric_tweed"},
+	"avery_lanternkeeper": {"cloth_main": "fabric_tweed"},
+	"avery_nightcap": {"cloth_main": "fabric_stripe", "cloth_legs": "fabric_stripe", "cloth_shirt": "fabric_stripe"},
+	"host": {"cloth_vest": "fabric_damask"},
+	"edmund": {"cloth_vest": "fabric_damask"},
+	"porter": {"trim_gold": "fabric_braid"},
+	"pip": {"trim_gold": "fabric_braid"},
+	"mara_gown": {"cloth_main": "fabric_velvet", "cloth_second": "fabric_velvet"},
+	"margaret": {"cloth_main": "fabric_velvet", "cloth_second": "fabric_velvet"},
+	"celeste": {"cloth_main": "fabric_velvet", "cloth_second": "fabric_velvet"},
+	"dancer_lady": {"cloth_main": "fabric_velvet", "cloth_second": "fabric_velvet"},
+	"king": {"cloth_main": "fabric_velvet", "cloth_second": "fabric_velvet"},
+}
+
+static func _pattern_for(model: String, mname: String) -> String:
+	var table: Dictionary = PATTERNS.get(model, {})
+	for k in table:
+		if mname.begins_with(k): return table[k]
+	return ""
 
 static func _fabric_for(mname: String) -> String:
 	if mname.begins_with("cloth_main") or mname.begins_with("cloth_second") or mname.begins_with("cloth_legs") or mname.begins_with("cloth_cap"): return "poly_wool_herringbone"
@@ -283,6 +320,8 @@ func attach(node: Node3D, bone: String) -> BoneAttachment3D:
 	ba.bone_name = bone
 	skel.add_child(ba)
 	ba.add_child(node)
+	for g in node.find_children("*", "GeometryInstance3D", true, false): (g as GeometryInstance3D).layers = VISUAL_LAYER
+	if node is GeometryInstance3D: (node as GeometryInstance3D).layers = VISUAL_LAYER
 	return ba
 
 # ------------------------------------------------------------------------------------- control

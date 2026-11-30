@@ -2,8 +2,11 @@
 
 Read this first in every session. Plans for the next updates are in `docs/ROADMAP.md`.
 **Update 2 is in progress** (the user said to do everything we can). Done so far: lip sync from the
-voice synth's vowels, character foley, dust motes in the lantern beam. Next: 2.0 models and
-environments, then the rest of 2.1–2.3. Log progress in `CHANGELOG.md` under "Unreleased".
+voice synth's vowels, character foley, dust motes in the lantern beam; from 2.0, swept period
+mouldings (`src/world/mouldings.gd` + `MeshKit.sweep`), wear decals (Now state only), faceted
+chandelier crystals, story clutter (trunk, luggage, pigeonholes, hat boxes). Next in 2.0: character
+models (hair, hands, painted fabric atlases), hero props (Grand Clock, piano), exterior, LOD/budgets;
+then the rest of 2.1–2.3. Log progress in `CHANGELOG.md` under "Unreleased".
 
 ## What this is
 
@@ -77,6 +80,13 @@ tools/export_all.sh
 - Blender mesh coordinates in `prim()` objects are local to the object: test vertices with
   `v.co`, not `v.co - centre`.
 - Loops with rubato: loop length comes from the tempo map (`Song.seconds()`).
+- Godot front faces wind *opposite* the right-hand rule: a triangle is front-facing toward n when
+  `(b - a).cross(c - a).dot(n) < 0`. Use `MeshKit._tri/_quad`, which orient triangles by normal.
+- `SurfaceTool.append_from` drops non-indexed meshes merged with indexed ones (boxes, quads): every
+  generated mesh must call `st.index()` before commit. Mirrored (negative-scale) parts in a batch
+  need flipped winding; `RoomBuilder.add_static` does this.
+- Characters render on visual layer 2 (`Character.VISUAL_LAYER`); world decals use cull mask 1.
+- `beauty.tscn -- --arch=1` renders joinery close-ups with a fill lamp (avatar hidden).
 
 ## Git and releases
 

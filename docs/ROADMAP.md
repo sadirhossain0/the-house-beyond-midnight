@@ -1,7 +1,7 @@
 # Roadmap: updates 2 to 5
 
-Status: planned, not started. Update 1 (the vertical slice: Prologue, Chapter One, Chapter Two)
-shipped on `main`. Each update below lists what it is for, the concrete work, and how we'll know
+Status: Update 2 in progress (see "Progress" under each section). Update 1 (the vertical slice:
+Prologue, Chapter One, Chapter Two) shipped as 0.3.0. Each update below lists what it is for, the concrete work, and how we'll know
 it's done. Work top to bottom inside each update; the order inside a section is the build order.
 
 ---
@@ -14,6 +14,18 @@ the player looks at and listens to feel authored. The user's priority is to impr
 the environments and everything else that can be improved, so 2.0 comes first.
 
 ### 2.0 Models and environments (the biggest visual step)
+
+Progress:
+- Done:
+  - Swept period mouldings everywhere: skirting, chair and picture rails, cornices, panelled
+    wainscot, door architraves, window surrounds, frames, stair nosings.
+  - Wear decals in the present-day rooms.
+  - Faceted chandelier crystals with bead swags.
+  - The Grand Clock's glazed case, mechanism and swan-neck pediment.
+  - Woven fabric patterns: tweed, damask, braid, velvet, stripes.
+  - A first story-clutter pass: the trunk, luggage, pigeonholes, hat boxes and the glove.
+- Next: character topology, hair, hands and painted atlases; the piano and harp; the exterior;
+  LightmapGI; budgets.
 
 **Characters**
 1. **Clean topology.** Retopologise the generated bodies into quad meshes with edge loops at the

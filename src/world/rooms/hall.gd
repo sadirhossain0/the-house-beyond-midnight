@@ -89,6 +89,11 @@ static func build(world: World) -> void:
 	world.refs.desk_pos = Vector3(-5, 1.1, 11.6)
 	world.refs.register_pos = Vector3(-4.7, 1.15, 12.2)
 	Props.key_rack(B, {"pos": Vector3(-5, 1.75, 13.88), "ry": PI})
+	Props.pigeonholes(B, {"pos": Vector3(-6.85, 1.72, 13.98), "ry": PI})
+	# luggage that came down at 11:58 for carriages that never arrived
+	Props.suitcase(B, {"pos": Vector3(-6.95, 0, 13.25), "ry": PI * 0.5 + 0.08}, {"w": 0.78, "d": 0.5, "h": 0.22})
+	Props.suitcase(B, {"pos": Vector3(-6.92, 0.22, 13.22), "ry": PI * 0.5 - 0.12}, {"w": 0.62, "d": 0.42, "h": 0.18, "color": Color(0.22, 0.25, 0.3)})
+	Props.hat_box(B, {"pos": Vector3(-6.9, 0.4, 13.2), "ry": 0.5}, {"color": Color(0.55, 0.3, 0.45), "r": 0.17, "h": 0.19})
 	Props.model(B, "wall_clock", {"pos": Vector3(-2.95, 1.75, 13.95), "ry": PI, "scale": 1.6}, {"collide": false})
 	world.refs.wall_clock_pos = Vector3(-2.95, 1.75, 13.4)
 	# --------------------------------------------------------------- portraits

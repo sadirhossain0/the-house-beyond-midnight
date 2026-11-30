@@ -11,8 +11,43 @@
     flees.
   - The Host's cane taps when he appears, and the Field Journal turns a page when opened.
 - **Dust motes** drift and glint in the raised lantern beam.
+- **Joinery and plasterwork.** Walls are no longer trimmed with flat boxes. Skirting, chair rails,
+  picture rails and crown cornices are swept from period profiles (torus-topped skirting, an ogee
+  cornice over a corona and bed mould), so lamplight runs along their edges.
+  - Wainscots have raised-and-fielded panels framed by bolection mouldings.
+  - Doors have beaded architraves on plinth blocks under a small cornice, and their leaves have
+    raised panels on both faces.
+  - Windows have arched plaster surrounds with a keystone; portraits and mirrors have moulded
+    gilt frames; stair treads have rounded nosings.
+- **Thirty years of wear**, only in the present-day house (the 1891 ballroom stays pristine):
+  - candle soot above every sconce and over the fireplace;
+  - rain streaks running down from the cornices, and tide-marked water rings on the ceilings;
+  - rising damp along the skirting, and boot scuffs either side of each door.
+  The stains are projected decals, and characters are on their own render layer so they never
+  pick a stain up as they walk past.
+- **Chandeliers** hang faceted cut-glass drops and swags of beads between their arms.
+- **The Grand Clock** is rebuilt as a glazed case. You can now see the trembling pendulum, the
+  brass weights on their chains and the escapement wheel behind the glass; before, the pendulum
+  was hidden inside a solid trunk. The hood has a moulded cornice and a swan-neck pediment.
+- **Woven costumes.** Patterns are woven over each costume's own colour:
+  - Avery's field coat is herringbone tweed, and the nightcap outfit is striped pyjamas.
+  - The Host and Edmund Ashcombe wear waistcoats cut from the house's own damask.
+  - The Porter's and Pip's trims are gold braid, and the ladies' gowns are crushed velvet.
+- **Story clutter.**
+  - The missing guest's steamer trunk stands half packed in Guest Room 3.
+  - Luggage waits by the reception desk for carriages that never came, under the Porter's
+    pigeonholes of uncollected letters.
+  - Hat boxes sit unclaimed in the cloakroom, and a white opera glove hangs over its counter.
 - **Downloads.** Windows and Linux ship as single executables, and releases are built by a
   one-click GitHub Actions workflow.
+
+**Fixes**
+- Arched tops of windows and mirrors, the ballroom's ceiling mural, puddles and several other
+  flat shapes were facing the wrong way and didn't render; they now do.
+- Chandelier arms, sconce arms and garlands were inside out (lit from within); fixed.
+- Shapes merged into a room's geometry could silently vanish when mixed with boxes; every
+  generated mesh is now indexed so the merge keeps it.
+- The stone angel's mirrored wing is now wound correctly.
 
 ## 0.3.0: the vertical slice
 

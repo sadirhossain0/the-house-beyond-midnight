@@ -111,17 +111,34 @@ static func grand_clock(B: RoomBuilder, at: Dictionary) -> Dictionary:
 	var p := P.new(B, at)
 	var wal := "walnut"; var gilt := "gilt"
 	p.box(Vector3(2.6, 0.5, 1.3), wal, Vector3(0, 0.25, 0)); p.box(Vector3(2.8, 0.08, 1.4), gilt, Vector3(0, 0.52, 0))
-	p.box(Vector3(2.3, 3.3, 1.05), wal, Vector3(0, 2.2, 0))
+	# the trunk is a glazed case, so the pendulum, the weights on their chains and the escapement
+	# wheel can be seen waiting behind the glass
+	p.box(Vector3(2.3, 3.3, 0.06), wal, Vector3(0, 2.2, -0.495))
+	p.quad(1.9, 3.1, MaterialLib.color(Color(0.05, 0.09, 0.07), 0.9), Vector3(0, 2.2, -0.46), Vector3.ZERO, {"shadow": false})
 	for s in [-1, 1]:
-		p.cyl(0.12, 0.12, 3.2, wal, Vector3(s * 1.05, 2.2, 0.48), Vector3.ZERO, {"seg": 14})
-		p.cyl(0.16, 0.16, 0.12, gilt, Vector3(s * 1.05, 3.85, 0.48)); p.cyl(0.16, 0.16, 0.12, gilt, Vector3(s * 1.05, 0.6, 0.48))
-	p.box(Vector3(1.4, 2.5, 0.04), "glass", Vector3(0, 2.2, 0.53), Vector3.ZERO, {"shadow": false})
-	p.box(Vector3(1.55, 0.08, 0.08), gilt, Vector3(0, 3.47, 0.55)); p.box(Vector3(1.55, 0.08, 0.08), gilt, Vector3(0, 0.93, 0.55))
+		p.box(Vector3(0.1, 3.3, 1.05), wal, Vector3(s * 1.1, 2.2, 0))
+		p.box(Vector3(0.45, 3.3, 0.08), wal, Vector3(s * 0.925, 2.2, 0.485))
+	p.box(Vector3(1.4, 0.4, 0.08), wal, Vector3(0, 3.65, 0.485)); p.box(Vector3(1.4, 0.4, 0.08), wal, Vector3(0, 0.75, 0.485))
+	for s in [-1, 1]:
+		p.cyl(0.12, 0.12, 3.2, wal, Vector3(s * 1.05, 2.2, 0.55), Vector3.ZERO, {"seg": 14})
+		for k in 8: p.box(Vector3(0.025, 2.9, 0.025), wal, Vector3(s * 1.05 + cos(k * TAU / 8) * 0.122, 2.2, 0.55 + sin(k * TAU / 8) * 0.122))
+		p.cyl(0.16, 0.16, 0.12, gilt, Vector3(s * 1.05, 3.85, 0.55)); p.cyl(0.16, 0.16, 0.12, gilt, Vector3(s * 1.05, 0.6, 0.55))
+	p.box(Vector3(1.4, 2.5, 0.02), "glass", Vector3(0, 2.2, 0.52), Vector3.ZERO, {"shadow": false})
+	p.put(MeshKit.sweep(Mouldings.frame(0.7), Mouldings.rect(1.4, 2.5), true, Mouldings.key("frame", 0.7)), gilt, p.t(Vector3(0, 2.2, 0.525)))
+	var gear := MeshKit.extrude(MeshKit.gear_outline(0.24, 30, 0.025), 0.02, "clock_gear")
+	p.put(gear, "brass", p.t(Vector3(0.18, 3.28, -0.3)))
+	p.put(MeshKit.extrude(MeshKit.gear_outline(0.12, 16, 0.02), 0.025, "clock_pinion"), "brass_dark", p.t(Vector3(-0.2, 3.34, -0.28)))
+	p.cyl(0.03, 0.03, 0.2, "brass", Vector3(0.18, 3.28, -0.38), Vector3(PI * 0.5, 0, 0), {"seg": 10})
 	# the stopped pendulum (trembles, as if it wants to swing)
 	var pend := Node3D.new(); pend.transform = p.xf * Transform3D(Basis(), Vector3(0, 3.3, 0.3)); B.target.add_child(pend)
 	B.add_node(MeshKit.cyl(0.02, 0.02, 2.0, 6), "brass", Transform3D(Basis(), Vector3(0, -1.0, 0)), pend)
 	B.add_node(MeshKit.cyl(0.28, 0.28, 0.05, 28), "brass", Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, -2.05, 0)), pend)
-	for s in [-1, 1]: B.add_node(MeshKit.cyl(0.07, 0.07, 1.3, 10), "brass_dark", Transform3D(Basis(), Vector3(s * 0.45, -1.2, -0.15)), pend)
+	# the weights hang on chains from the movement, wound for a night that never ended
+	for s in [-1, 1]:
+		var wx: float = s * 0.55
+		p.cyl(0.075, 0.075, 0.9, "brass_dark", Vector3(wx, 2.05, 0.05), Vector3.ZERO, {"seg": 14})
+		p.cyl(0.08, 0.08, 0.03, "brass", Vector3(wx, 2.51, 0.05), Vector3.ZERO, {"seg": 14}); p.cyl(0.08, 0.08, 0.03, "brass", Vector3(wx, 1.59, 0.05), Vector3.ZERO, {"seg": 14})
+		for k in 14: p.torus(0.018, 0.005, "brass_dark", Vector3(wx, 2.6 + k * 0.05, 0.05), Vector3(0, PI * 0.5 * (k % 2), PI * 0.5), {"radial": 4, "tubular": 8})
 	# hood and face
 	p.box(Vector3(2.7, 2.4, 1.3), wal, Vector3(0, 5.05, 0))
 	var face := StandardMaterial3D.new()
@@ -138,9 +155,20 @@ static func grand_clock(B: RoomBuilder, at: Dictionary) -> Dictionary:
 		var lm := StandardMaterial3D.new(); lm.albedo_color = Color(0.23, 0.19, 0.12); lm.roughness = 0.3
 		lm.emission_enabled = true; lm.emission = Color(1.0, 0.8, 0.45); lm.emission_energy_multiplier = 0.0
 		lamps.append(B.add_node(MeshKit.sphere(0.055, 14, 8), lm, p.xf * Transform3D(Basis(), lp + Vector3(0, 0, 0.03))))
-	for s in [-1, 1]: p.box(Vector3(1.3, 0.25, 1.35), wal, Vector3(s * 0.75, 6.45, 0), Vector3(0, 0, s * -0.42))
-	p.box(Vector3(2.9, 0.12, 1.4), gilt, Vector3(0, 6.28, 0))
-	p.lathe([[0.0, 0], [0.18, 0.02], [0.22, 0.2], [0.12, 0.38], [0.2, 0.5], [0.05, 0.75], [0.0, 0.85]], gilt, Vector3(0, 6.6, 0.1))
+	# a crown cornice wrapped round the hood, then a swan-neck pediment: two walnut scrolls rising
+	# to gilt rosettes either side of the finial
+	p.put(MeshKit.sweep(Mouldings.wrap(Mouldings.cornice(0.8)), Mouldings.plan_u(2.7, 1.3), false, "hood_cornice"), wal, p.t(Vector3(0, 6.25 - 0.27, 0), Vector3(-PI * 0.5, 0, 0)))
+	p.box(Vector3(2.7 + 0.5, 0.06, 1.3 + 0.25), gilt, Vector3(0, 6.28, 0.125))
+	for s in [-1, 1]:
+		var pts := []
+		for i in 9:
+			var t := float(i) / 8.0
+			pts.append(Vector3(s * lerpf(1.3, 0.28, t), 6.35 + sin(t * PI * 0.85) * 0.55 + t * 0.15, 0.55))
+		p.tube(pts, 0.085, wal, {"seg": 18, "radial": 10, "taper": 0.75})
+		p.tube([Vector3(s * 0.28, 6.72, 0.55), Vector3(s * 0.2, 6.62, 0.55), Vector3(s * 0.26, 6.52, 0.55), Vector3(s * 0.36, 6.6, 0.55)], 0.05, wal, {"seg": 10, "radial": 8})
+		p.sph(0.085, gilt, Vector3(s * 0.28, 6.62, 0.63), Vector3(1, 1, 0.5))
+		p.box(Vector3(0.9, 0.3, 0.06), wal, Vector3(s * 0.75, 6.42, 0.52))
+	p.lathe([[0.0, 0], [0.18, 0.02], [0.22, 0.2], [0.12, 0.38], [0.2, 0.5], [0.05, 0.75], [0.0, 0.85]], gilt, Vector3(0, 6.4, 0.3))
 	for s in [-1, 1]:
 		p.sph(0.12, gilt, Vector3(s * 1.25, 6.45, 0.4))
 		p.cyl(0.1, 0.12, 2.3, wal, Vector3(s * 1.2, 5.05, 0.55), Vector3.ZERO, {"seg": 12})
@@ -195,15 +223,38 @@ static func chandelier(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 			var a2 := float(i) / (n * 3) * TAU
 			crystals.append(p.world(Vector3(cos(a2) * R * 0.98, y - 0.12 - sin(i * 1.1) * 0.06, sin(a2) * R * 0.98)))
 	for k in 14: crystals.append(p.world(Vector3((rng.randf() - 0.5) * 0.25, cy - 0.45 - k * 0.04, (rng.randf() - 0.5) * 0.25)))
-	# instanced crystal drops
-	var drop_mesh := PrismMesh.new(); drop_mesh.size = Vector3(0.04, 0.07, 0.04)
-	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = drop_mesh; mm.instance_count = crystals.size()
-	var inv := B.target.global_transform.affine_inverse() if B.target.is_inside_tree() else Transform3D()
+	# swags of cut beads looping between neighbouring arms, each with a drop at its lowest point
+	var beads: Array = []
+	if not broken:
+		for tier in tiers:
+			var R := radius * (1.0 - tier * 0.42); var y := cy - 0.05 + tier * 0.55
+			var n := maxi(5, int(round(arms * (1.0 - tier * 0.35))))
+			for i in n:
+				var a0 := float(i) / n * TAU + tier * 0.3; var a1 := float(i + 1) / n * TAU + tier * 0.3
+				var c0 := Vector3(cos(a0) * R, y - 0.03, sin(a0) * R); var c1 := Vector3(cos(a1) * R, y - 0.03, sin(a1) * R)
+				var sag := c0.distance_to(c1) * 0.28
+				var count := int(c0.distance_to(c1) / 0.026)
+				for b in count + 1:
+					var t := float(b) / count
+					beads.append(p.world(c0.lerp(c1, t) + Vector3(0, -sag * 4.0 * t * (1.0 - t), 0)))
+				crystals.append(p.world(c0.lerp(c1, 0.5) + Vector3(0, -sag - 0.012, 0)))
+	# instanced faceted drops (pendeloques) and beads: two draw calls for the whole chandelier
+	var drop_mm := MultiMesh.new(); drop_mm.transform_format = MultiMesh.TRANSFORM_3D
+	drop_mm.mesh = MeshKit.gem(0.017, 0.022, 0.05, 8); drop_mm.instance_count = crystals.size()
 	for i in crystals.size():
-		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).rotated(Vector3.RIGHT, PI if not broken else rng.randf() * PI), crystals[i]))
-	var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.material_override = MaterialLib.get_mat("crystal")
+		var b := Basis(Vector3.UP, rng.randf() * TAU)
+		if broken: b = b.rotated(Vector3.RIGHT, rng.randf() * PI)   # lying any which way in the wreck
+		drop_mm.set_instance_transform(i, Transform3D(b, crystals[i]))
+	var mmi := MultiMeshInstance3D.new(); mmi.multimesh = drop_mm; mmi.material_override = MaterialLib.get_mat("crystal")
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	B.target.add_child(mmi)
+	if not beads.is_empty():
+		var bead_mm := MultiMesh.new(); bead_mm.transform_format = MultiMesh.TRANSFORM_3D
+		bead_mm.mesh = MeshKit.gem(0.009, 0.008, 0.008, 6); bead_mm.instance_count = beads.size()
+		for i in beads.size(): bead_mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf() * TAU), beads[i] + Vector3(0, 0.008, 0)))
+		var bmi := MultiMeshInstance3D.new(); bmi.multimesh = bead_mm; bmi.material_override = MaterialLib.get_mat("crystal")
+		bmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		B.target.add_child(bmi)
 	var l: OmniLight3D = null
 	if not broken:
 		l = p.light(Vector3(0, cy - 0.1, 0), {"color": Color(1.0, 0.76, 0.48), "energy": o.get("energy", 3.5) * (0.45 + 0.55 * lit), "range": o.get("range", 16.0), "priority": 4.0, "flicker": 0.04, "glow_size": 3.4 * radius, "glow_intensity": 0.22 * lit + 0.05, "fog": 1.2, "id": o.get("id", "")})
@@ -212,6 +263,8 @@ static func chandelier(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 static func sconce(B: RoomBuilder, at: Dictionary, o := {}) -> OmniLight3D:
 	var p := P.new(B, at)
 	var lit: bool = o.get("lit", true); var broken: bool = o.get("broken", false)
+	# decades of candle smoke on the wall above the flame (fainter on the night of the party)
+	B.decal("decal_soot", p.world(Vector3(0, 0.82, 0.0)), p.xf.basis.z, 0.5, 1.2, {"parent": B.target, "strength": 0.45 if B.tag == "then" else 0.95, "depth": 0.5})
 	p.lathe([[0.0, 0], [0.09, 0.01], [0.07, 0.1], [0.03, 0.22], [0.0, 0.26]], "brass", Vector3(0, -0.15, 0.02), Vector3.ZERO, Vector3(1, 1, 0.3))
 	p.tube([Vector3(0, 0, 0.03), Vector3(0, -0.05, 0.12), Vector3(0, 0.03, 0.2)], 0.012, "brass", {"seg": 8})
 	p.cyl(0.04, 0.025, 0.04, "brass", Vector3(0, 0.05, 0.2), Vector3.ZERO, {"seg": 10})
@@ -253,10 +306,24 @@ static func door(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 	var w: float = o.get("w", 1.2); var h: float = o.get("h", 2.4); var dbl: bool = o.get("double", false)
 	var wood: String = o.get("mat", "mahogany"); var frame: String = o.get("frame", "walnut")
 	var fw := 0.14
-	p.box(Vector3(fw, h + fw, 0.22), frame, Vector3(-w * 0.5 - fw * 0.5, (h + fw) * 0.5, 0))
-	p.box(Vector3(fw, h + fw, 0.22), frame, Vector3(w * 0.5 + fw * 0.5, (h + fw) * 0.5, 0))
-	p.box(Vector3(w + fw * 2, fw, 0.22), frame, Vector3(0, h + fw * 0.5, 0))
-	p.box(Vector3(w + fw * 2 + 0.2, 0.12, 0.28), frame, Vector3(0, h + fw + 0.06, 0))
+	# jamb linings fill the reveal; on both faces an architrave with a bead at the sight edge
+	# stands on plinth blocks and carries a small cornice
+	p.box(Vector3(fw, h + fw, 0.21), frame, Vector3(-w * 0.5 - fw * 0.5, (h + fw) * 0.5, 0))
+	p.box(Vector3(fw, h + fw, 0.21), frame, Vector3(w * 0.5 + fw * 0.5, (h + fw) * 0.5, 0))
+	p.box(Vector3(w + fw * 2, fw, 0.21), frame, Vector3(0, h + fw * 0.5, 0))
+	var arch_w := Mouldings.architrave()[Mouldings.architrave().size() - 1].x
+	var arch_mesh := MeshKit.sweep(Mouldings.architrave(), Mouldings.opening(w, h), false, Mouldings.key("architrave"))
+	var head_mesh := MeshKit.sweep(Mouldings.door_head(), Mouldings.run(w + arch_w * 2 + 0.08), false, Mouldings.key("door_head"))
+	for side in [1.0, -1.0]:
+		var b := Basis(Vector3.UP, 0.0 if side > 0.0 else PI)
+		p.put(arch_mesh, frame, Transform3D(b, Vector3(0, 0, side * 0.105)))
+		p.put(head_mesh, frame, Transform3D(b, Vector3(0, h + arch_w, side * 0.105)))
+		for s in [-1, 1]:
+			p.box(Vector3(arch_w + 0.025, 0.27, 0.075), frame, Vector3(s * (w * 0.5 + arch_w * 0.5), 0.135, side * (0.105 + 0.0375)))
+	# boots, trunks and luggage trolleys have scuffed the skirting either side of the door
+	if o.get("wear", true):
+		for s in [-1, 1]:
+			B.decal("decal_scuff", p.world(Vector3(s * (w * 0.5 + 0.5), 0.14, 0.12)), p.xf.basis.z, 0.75, 0.3, {"depth": 0.3})
 	var leaves: Array = []
 	var nl := 2 if dbl else 1
 	var lw := w / nl
@@ -270,9 +337,14 @@ static func door(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 			if o.get("glass", false) and py_ph[0] > h * 0.5:
 				B.add_node(MeshKit.box(Vector3(lw * 0.62, py_ph[1], 0.02)), "window_night", Transform3D(Basis(), Vector3(cx, py_ph[0], 0.03)), pivot)
 				continue
+			# raised-and-fielded panels with a bolection moulding, both faces
+			var pw: float = lw * 0.62; var phh: float = py_ph[1]
+			var pframe := MeshKit.sweep(Mouldings.panel(), Mouldings.rect(pw, phh), true, Mouldings.key("panel"))
+			var field := MeshKit.raised_panel(pw, phh, minf(0.07, pw * 0.2), 0.018)
 			for side in [-1, 1]:
-				B.add_node(MeshKit.box(Vector3(lw * 0.66, py_ph[1], 0.03)), wood, Transform3D(Basis(), Vector3(cx, py_ph[0], side * 0.04)), pivot)
-				B.add_node(MeshKit.box(Vector3(lw * 0.54, py_ph[1] * 0.85, 0.03)), wood, Transform3D(Basis(), Vector3(cx, py_ph[0], side * 0.055)), pivot)
+				var fb := Basis(Vector3.UP, 0.0 if side > 0 else PI)
+				B.add_node(pframe, wood, Transform3D(fb, Vector3(cx, py_ph[0], side * 0.03)), pivot)
+				B.add_node(field, wood, Transform3D(fb, Vector3(cx, py_ph[0], side * 0.03)), pivot)
 		var hx := dir * (lw - 0.1)
 		for side in [-1, 1]:
 			B.add_node(MeshKit.sphere(0.035, 10, 6), "brass", Transform3D(Basis(), Vector3(hx, h * 0.47, side * 0.08)), pivot)
@@ -295,8 +367,10 @@ static func arched_window(B: RoomBuilder, at: Dictionary, o := {}) -> void:
 	for x in [-w * 0.5, -w / 6.0, w / 6.0, w * 0.5]: p.box(Vector3(0.05, rect_h, 0.06), fr, Vector3(x, sill + rect_h * 0.5, -0.03))
 	for k in range(1, 4): p.box(Vector3(w, 0.04, 0.05), fr, Vector3(0, sill + rect_h * k / 4.0, -0.03))
 	p.torus(w * 0.5, 0.03, fr, Vector3(0, sill + rect_h, -0.03), Vector3.ZERO, {"arc": PI})
-	p.torus(w * 0.5 + 0.1, 0.07, "plaster_moulding", Vector3(0, sill + rect_h, 0.02), Vector3.ZERO, {"arc": PI})
-	for s in [-1, 1]: p.box(Vector3(0.14, rect_h, 0.1), "plaster_moulding", Vector3(s * (w * 0.5 + 0.1), sill + rect_h * 0.5, 0.02))
+	# a plaster surround swept up the jambs and round the arch, with a keystone at the crown
+	p.put(MeshKit.sweep(Mouldings.surround(), Mouldings.arch(w, rect_h, sill, 20), false, Mouldings.key("surround")), "plaster_moulding", p.t(Vector3(0, 0, -0.005)))
+	var ks := PackedVector2Array([Vector2(-0.09, 0), Vector2(0.09, 0), Vector2(0.13, 0.3), Vector2(-0.13, 0.3)])
+	p.put(MeshKit.extrude(ks, 0.1, "keystone"), "plaster_moulding", p.t(Vector3(0, sill + rect_h + w * 0.5 - 0.06, 0.0)))
 	var cur: Variant = o.get("curtains", "velvet_red")
 	if cur != null:
 		for s in [-1, 1]: curtain(p, s * (w * 0.5 + 0.25), sill + h + 0.25, 0.25, 0.75, h + sill + 0.2, cur, o.get("tattered", false), s)
@@ -347,11 +421,11 @@ static func portrait(B: RoomBuilder, at: Dictionary, tex_name: String, o := {}) 
 	var pm := StandardMaterial3D.new(); pm.albedo_texture = load(GEN + tex_name + ".png"); pm.roughness = 0.45
 	pm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	var pic := p.quad(w, h, pm, Vector3(0, 0, 0.04), Vector3.ZERO, {"shadow": false, "dynamic": o.get("dynamic_pic", false)})
-	var fw := 0.12; var frame: String = o.get("frame", "gilt")
-	for r in [[0.0, h * 0.5 + fw * 0.5, w + fw * 2, fw], [0.0, -h * 0.5 - fw * 0.5, w + fw * 2, fw], [-w * 0.5 - fw * 0.5, 0.0, fw, h], [w * 0.5 + fw * 0.5, 0.0, fw, h]]:
-		p.box(Vector3(r[2], r[3], 0.08), frame, Vector3(r[0], r[1], 0.04))
-		p.box(Vector3(r[2] * 0.98 if r[2] > r[3] else r[2] * 0.4, r[3] * 0.4 if r[2] > r[3] else r[3] * 0.98, 0.1), frame, Vector3(r[0], r[1], 0.05))
-	for c in [[-1, 1], [1, 1], [-1, -1], [1, -1]]: p.sph(0.06, frame, Vector3(c[0] * (w * 0.5 + fw * 0.5), c[1] * (h * 0.5 + fw * 0.5), 0.09), Vector3(1, 1, 0.5))
+	var fw := 0.14; var frame: String = o.get("frame", "gilt")
+	# a swept gilt frame (lip, bead, cove, bold half-round, outer bead) with corner rosettes
+	p.put(MeshKit.sweep(Mouldings.frame(), Mouldings.rect(w, h), true, Mouldings.key("frame")), frame, p.t(Vector3(0, 0, 0.02)))
+	p.box(Vector3(w + 0.2, h + 0.2, 0.02), "walnut", Vector3(0, 0, 0.01))
+	for c in [[-1, 1], [1, 1], [-1, -1], [1, -1]]: p.sph(0.045, frame, Vector3(c[0] * (w * 0.5 + fw * 0.54), c[1] * (h * 0.5 + fw * 0.54), 0.075), Vector3(1, 1, 0.45))
 	p.sph(0.08, frame, Vector3(0, h * 0.5 + fw, 0.08), Vector3(1.6, 1, 0.5))
 	if o.get("light", true):
 		p.box(Vector3(0.4, 0.04, 0.04), "brass", Vector3(0, h * 0.5 + 0.25, 0.14))
@@ -366,10 +440,8 @@ static func mirror(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 	var rect_h := h - w * 0.5
 	var glass := p.quad(w, rect_h, m, Vector3(0, rect_h * 0.5, 0.03), Vector3.ZERO, {"shadow": false, "dynamic": true})
 	var top := p.disc(w * 0.5, m, Vector3(0, rect_h, 0.03), Vector3.ZERO, {"len": PI, "seg": 24, "shadow": false, "dynamic": true})
-	var fw := 0.14; var frame: String = o.get("frame", "gilt")
-	for s in [-1, 1]: p.box(Vector3(fw, rect_h, 0.12), frame, Vector3(s * (w * 0.5 + fw * 0.5), rect_h * 0.5, 0.05))
-	p.box(Vector3(w + fw * 2, fw, 0.12), frame, Vector3(0, -fw * 0.5, 0.05))
-	p.torus(w * 0.5 + fw * 0.5, fw * 0.5, frame, Vector3(0, rect_h, 0.05), Vector3.ZERO, {"arc": PI, "tubular": 28})
+	var frame: String = o.get("frame", "gilt")
+	p.put(MeshKit.sweep(Mouldings.frame(1.3), Mouldings.arch(w, rect_h, 0.0, 24), true, Mouldings.key("frame", 1.3)), frame, p.t(Vector3(0, 0, 0.005)))
 	p.lathe([[0.0, 0], [0.12, 0.05], [0.05, 0.2], [0.14, 0.3], [0.0, 0.42]], frame, Vector3(0, h, 0.06), Vector3.ZERO, Vector3(1, 1, 0.4))
 	return {"glass": glass, "top": top, "center": p.world(Vector3(0, h * 0.45, 0.2)), "w": w, "h": h}
 
@@ -409,7 +481,7 @@ static func stair_flight(B: RoomBuilder, x0: float, x1: float, zs: float, ze: fl
 		B.box(Vector3(w * 0.62, 0.014, absf(dz) * 0.98), "runner", Vector3(cx, y + 0.007, z), Vector3.ZERO, {"shadow": false})
 		B.box(Vector3(w * 0.62, dy, 0.012), "runner", Vector3(cx, y - dy * 0.5, z - dz * 0.5 + signf(dz) * 0.006), Vector3.ZERO, {"shadow": false})
 		B.cyl(0.012, 0.012, w * 0.66, "brass", Vector3(cx, y - dy + 0.02, z - dz * 0.5 + signf(dz) * 0.02), Vector3(0, 0, PI * 0.5), {"seg": 6})
-		B.box(Vector3(w + 0.04, 0.035, 0.05), "walnut", Vector3(cx, y - 0.015, z + dz * 0.5))
+		B.cyl(0.022, 0.022, w + 0.04, "walnut", Vector3(cx, y - 0.02, z - dz * 0.5), Vector3(0, 0, PI * 0.5), {"seg": 12})
 	B.ramp(x0, zs, x1, ze, y0, y1, "z", "carpet")
 	var bal_pts: Array = []
 	for k in 2:
@@ -465,6 +537,7 @@ static func fireplace(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 	for i in 3: p.cyl(0.07, 0.07, 0.75, "bark", Vector3(0, 0.3 + i * 0.09, -0.05 + (i % 2) * 0.05), Vector3(0, (i - 1) * 0.3, PI * 0.5 + (i - 1) * 0.15))
 	var ember := p.box(Vector3(0.7, 0.05, 0.25), "ember", Vector3(0, 0.24, -0.04), Vector3.ZERO, {"dynamic": true, "shadow": false})
 	var l := p.light(Vector3(0, 0.6, 0.35), {"color": Color(1.0, 0.45, 0.18), "energy": 2.6 if lit else 0.35, "range": 8.0, "flicker": 0.4, "priority": 2.5, "glow_size": 1.6, "glow_intensity": 0.5 if lit else 0.12, "id": "fire", "fog": 1.0})
+	B.decal("decal_soot", p.world(Vector3(0, 1.55, 0.18)), p.xf.basis.z, w - 0.5, 0.9, {"depth": 0.4, "strength": 0.8})
 	p.box(Vector3(w - 0.4, 1.6, 0.06), "gilt_dull", Vector3(0, 2.6, -0.1))
 	p.quad(w - 0.6, 1.4, "mirror_dusty", Vector3(0, 2.6, -0.065))
 	p.collide(-w * 0.5, -0.25, w * 0.5, 0.5, 0, 1.8)
@@ -508,6 +581,91 @@ static func umbrella_stand(B: RoomBuilder, at: Dictionary) -> void:
 		p.torus(0.04, 0.01, "walnut", c + Vector3(0.04, 1.06, 0), Vector3.ZERO, {"arc": PI})
 		p.cyl(0.05, 0.015, 0.5, MaterialLib.color(Color(0.08, 0.08, 0.1), 0.9), c + Vector3(0, 0.55, 0), Vector3.ZERO, {"seg": 8})
 	p.collide(-0.16, -0.16, 0.16, 0.16, 0, 1)
+
+# ===================================================================================== story clutter
+## A hat box: a card drum papered in colour, its lid a touch proud, banded and tied with ribbon.
+static func hat_box(B: RoomBuilder, at: Dictionary, o := {}) -> void:
+	var p := P.new(B, at)
+	var r: float = o.get("r", 0.2); var h: float = o.get("h", 0.22)
+	var col: Color = o.get("color", Color(0.72, 0.42, 0.45))
+	var ajar: float = o.get("ajar", 0.0)
+	p.cyl(r, r, h, MaterialLib.color(col, 0.85), Vector3(0, h * 0.5, 0), Vector3.ZERO, {"seg": 22})
+	p.torus(r + 0.002, 0.005, MaterialLib.color(col.lightened(0.45), 0.7), Vector3(0, h * 0.35, 0), Vector3(PI * 0.5, 0, 0), {"tubular": 28, "radial": 4})
+	var lid := Vector3(0, h + 0.02 + ajar * 0.06, ajar * 0.03)
+	p.cyl(r + 0.008, r + 0.008, 0.045, MaterialLib.color(col.darkened(0.25), 0.8), lid, Vector3(ajar, 0, 0), {"seg": 22})
+	var rib := MaterialLib.color(o.get("ribbon", Color(0.9, 0.84, 0.7)), 0.5)
+	for a in [0.0, PI * 0.5]: p.box(Vector3(2 * r + 0.024, 0.006, 0.028), rib, lid + Vector3(0, 0.024, 0), Vector3(ajar, a, 0))
+	p.sph(0.025, rib, lid + Vector3(0.0, 0.035, 0.0), Vector3(1.4, 0.6, 1.0))
+	p.collide(-r, -r, r, r, 0, h + 0.05)
+
+## A leather suitcase lying flat: straps, brass catches and a handle, a paper label on a string.
+static func suitcase(B: RoomBuilder, at: Dictionary, o := {}) -> void:
+	var p := P.new(B, at)
+	var w: float = o.get("w", 0.7); var d: float = o.get("d", 0.45); var h: float = o.get("h", 0.2)
+	var hide := MaterialLib.color(o.get("color", Color(0.36, 0.2, 0.12)), 0.6)
+	p.box(Vector3(w, h, d), hide, Vector3(0, h * 0.5, 0))
+	p.box(Vector3(w + 0.006, 0.012, d + 0.006), MaterialLib.color(Color(0.2, 0.11, 0.06), 0.6), Vector3(0, h * 0.55, 0))
+	for x in [-w * 0.28, w * 0.28]:
+		p.box(Vector3(0.04, h + 0.008, d + 0.008), "leather", Vector3(x, h * 0.5, 0))
+		p.box(Vector3(0.05, 0.035, 0.012), "brass", Vector3(x, h * 0.62, d * 0.5 + 0.01))
+	p.torus(0.06, 0.012, "leather", Vector3(0, h * 0.6, d * 0.5 + 0.02), Vector3(-PI * 0.5, 0, 0), {"arc": PI, "tubular": 12})
+	p.box(Vector3(0.07, 0.003, 0.045), "paper", Vector3(w * 0.36, h + 0.002, d * 0.25), Vector3(0, 0.4, 0))
+	p.collide(-w * 0.5, -d * 0.5, w * 0.5, d * 0.5, 0, h)
+
+## The missing guest's steamer trunk, half packed: lid flung up, folded linen in the tray, a
+## plum silk sleeve spilling over the front, the invitation tucked under the lid strap.
+static func steamer_trunk(B: RoomBuilder, at: Dictionary) -> void:
+	var p := P.new(B, at)
+	var w := 1.0; var d := 0.56; var h := 0.58; var t := 0.03
+	var canvas := MaterialLib.color(Color(0.14, 0.26, 0.21), 0.85)
+	var lining := MaterialLib.color(Color(0.78, 0.66, 0.52), 0.9)
+	p.box(Vector3(w, 0.04, d), canvas, Vector3(0, 0.02, 0))
+	for z in [-1, 1]: p.box(Vector3(w, h, t), canvas, Vector3(0, h * 0.5, z * (d - t) * 0.5))
+	for x in [-1, 1]: p.box(Vector3(t, h, d - t * 2), canvas, Vector3(x * (w - t) * 0.5, h * 0.5, 0))
+	p.box(Vector3(w - t * 2, 0.01, d - t * 2), lining, Vector3(0, 0.05, 0))
+	for y in [0.08, h * 0.5, h - 0.04]:   # oak slats round the body
+		for z in [-1, 1]: p.box(Vector3(w + 0.014, 0.045, 0.014), "oak", Vector3(0, y, z * (d * 0.5 + 0.007)))
+		for x in [-1, 1]: p.box(Vector3(0.014, 0.045, d + 0.014), "oak", Vector3(x * (w * 0.5 + 0.007), y, 0))
+	for x in [-w * 0.3, w * 0.3]:
+		for z in [-1, 1]: p.box(Vector3(0.05, h, 0.014), "oak", Vector3(x, h * 0.5, z * (d * 0.5 + 0.007)))
+	for sx in [-1, 1]:
+		for sz in [-1, 1]:
+			for y in [0.03, h - 0.03]: p.box(Vector3(0.06, 0.06, 0.06), "brass", Vector3(sx * (w * 0.5 - 0.02), y, sz * (d * 0.5 - 0.02)))
+		p.torus(0.05, 0.009, "leather", Vector3(sx * (w * 0.5 + 0.012), h * 0.62, 0), Vector3(0, PI * 0.5, PI), {"arc": PI, "tubular": 10})
+	p.box(Vector3(0.09, 0.1, 0.02), "brass", Vector3(0, h - 0.07, d * 0.5 + 0.012))
+	# the tray: folded linen on the left, a nightgown and a shawl, the mask she meant to wear
+	for i in 3: p.box(Vector3(0.32, 0.035, 0.26), "linen", Vector3(-0.22, h - 0.2 + i * 0.037, 0.02 * i), Vector3(0, 0.06 * (i - 1), 0))
+	p.box(Vector3(0.34, 0.06, 0.3), MaterialLib.color(Color(0.86, 0.84, 0.8), 0.8), Vector3(0.18, h - 0.16, -0.02), Vector3(0, -0.1, 0.04))
+	p.box(Vector3(0.3, 0.03, 0.24), "velvet_plum", Vector3(0.2, h - 0.11, 0.0), Vector3(0, 0.15, -0.05))
+	p.tube([Vector3(0.24, h - 0.1, 0.05), Vector3(0.28, h + 0.03, d * 0.5 - 0.02), Vector3(0.31, h - 0.08, d * 0.5 + 0.06), Vector3(0.33, h - 0.3, d * 0.5 + 0.05)], 0.035, "velvet_plum", {"seg": 14, "radial": 8, "taper": 0.6})
+	# the lid, flung up on its hinges, paper-lined, with a strap and the invitation
+	var hinge := Transform3D(Basis(Vector3.RIGHT, -1.66), Vector3(0, h, -d * 0.5))
+	p.put(MeshKit.box(Vector3(w, 0.13, d)), canvas, hinge * Transform3D(Basis(), Vector3(0, 0.065, d * 0.5)))
+	p.put(MeshKit.box(Vector3(w - 0.06, 0.01, d - 0.06)), lining, hinge * Transform3D(Basis(), Vector3(0, -0.004, d * 0.5)))
+	p.put(MeshKit.box(Vector3(w - 0.1, 0.012, 0.03)), "leather", hinge * Transform3D(Basis(), Vector3(0, -0.008, d * 0.55)))
+	p.put(MeshKit.box(Vector3(0.16, 0.004, 0.11)), "paper", hinge * Transform3D(Basis(Vector3.UP, 0.2), Vector3(0.18, -0.014, d * 0.52)))
+	p.collide(-w * 0.5, -d * 0.5, w * 0.5, d * 0.5, 0, h)
+
+## The Night Porter's pigeonholes: a walnut grid of cells, letters for guests who never came down
+## to collect them, one still sealed in red wax.
+static func pigeonholes(B: RoomBuilder, at: Dictionary, cols := 5, rows := 4) -> void:
+	var p := P.new(B, at)
+	var cw := 0.17; var ch := 0.2; var dep := 0.24
+	var W := cols * cw; var H := rows * ch
+	p.box(Vector3(W + 0.04, H + 0.04, 0.02), "walnut", Vector3(0, 0, 0.01))
+	for i in cols + 1: p.box(Vector3(0.016, H + 0.016, dep), "walnut", Vector3(-W * 0.5 + i * cw, 0, dep * 0.5))
+	for j in rows + 1: p.box(Vector3(W + 0.016, 0.016, dep), "walnut", Vector3(0, -H * 0.5 + j * ch, dep * 0.5))
+	p.put(MeshKit.sweep(Mouldings.door_head(), Mouldings.run(W + 0.08), false, Mouldings.key("door_head")), "walnut", p.t(Vector3(0, H * 0.5 + 0.008, dep - 0.08)))
+	var rng := RandomNumberGenerator.new(); rng.seed = 1891
+	var wax := MaterialLib.color(Color(0.55, 0.06, 0.06), 0.4)
+	for i in cols:
+		for j in rows:
+			if rng.randf() > 0.45: continue
+			var c := Vector3(-W * 0.5 + (i + 0.5) * cw, -H * 0.5 + j * ch + 0.008, dep * 0.45)
+			var n := 1 + int(rng.randf() * 2.5)
+			for k in n:
+				p.box(Vector3(0.13, 0.085, 0.003), "paper", c + Vector3((rng.randf() - 0.5) * 0.02, 0.045, -0.03 + k * 0.012), Vector3(-0.22 - rng.randf() * 0.15, (rng.randf() - 0.5) * 0.1, 0))
+			if rng.randf() < 0.25: p.cyl(0.012, 0.012, 0.004, wax, c + Vector3(0, 0.05, -0.02 + n * 0.012), Vector3(PI * 0.5 - 0.3, 0, 0), {"seg": 10})
 
 static func tea_trolley(B: RoomBuilder, at: Dictionary) -> Dictionary:
 	var p := P.new(B, at)

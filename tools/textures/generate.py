@@ -443,7 +443,160 @@ def cobweb():
             d.line(bez(pts[i - 1], ((pts[i - 1][0] + pts[i][0]) / 2 * 0.92, (pts[i - 1][1] + pts[i][1]) / 2 * 0.92), pts[i], n=8), fill=(235, 235, 240, int(120 + r.random() * 100)), width=2)
     save(img, 'cobweb')
 
+# --------------------------------------------------------------------------------- wear decals
+# Thirty years of a stopped house: candle soot above every sconce, rain finding its way through
+# the cornice, damp rising behind the skirting, a century of boots and trunks at the doors.
+def _rgba(color, alpha):
+    a = np.clip(alpha, 0, 1)
+    h, w = a.shape
+    out = np.zeros((h, w, 4), np.uint8)
+    for i in range(3):
+        c = color[i] if np.isscalar(color[i]) else color[i]
+        out[..., i] = np.clip(c, 0, 255)
+    out[..., 3] = (a * 255).astype(np.uint8)
+    return Image.fromarray(out, 'RGBA')
+
+def _noise(w, h, scale, seed, octaves=5):
+    n = fbm(max(w, h), scale, octaves, seed)
+    return n[:h, :w]
+
+def decal_soot():
+    """A plume of candle soot: dense just above the flame, feathering out as it climbs."""
+    W, H = 256, 512
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = 1.0 - y / H                                  # 0 at the bottom (flame), 1 at the top
+    n = _noise(W, H, 3, 41)
+    width = 0.10 + 0.32 * t ** 0.8 + (n - 0.5) * 0.08
+    cx = 0.5 + (n - 0.5) * 0.12 * t
+    d = np.abs(x / W - cx) / np.maximum(width, 0.02)
+    body = np.exp(-d ** 2 * 2.2)
+    rise = np.clip(t / 0.08, 0, 1) * np.clip((1.0 - t) / 0.55, 0, 1) ** 1.3
+    alpha = np.clip(body * rise * (0.7 + 0.3 * n) * 1.15, 0, 0.95) ** 0.85
+    save(_rgba((22, 17, 14), alpha), 'decal_soot')
+
+def decal_water():
+    """A ceiling stain: a pale bloom ringed by darker tide lines where each leak dried."""
+    S = 512
+    y, x = np.mgrid[0:S, 0:S].astype(np.float32)
+    px, py = (x / S - 0.5) * 2, (y / S - 0.5) * 2
+    n = _noise(S, S, 3, 52); n2 = _noise(S, S, 6, 53)
+    r = np.sqrt(px ** 2 + py ** 2) / (0.78 + (n - 0.5) * 0.55)
+    fill = np.clip(1.0 - r, 0, 1) ** 0.6 * 0.22
+    rings = np.zeros_like(r)
+    for k, (rr, a) in enumerate([(0.98, 0.55), (0.8, 0.3), (0.6, 0.22), (0.42, 0.15)]):
+        w = 0.025 + 0.01 * k
+        rings += a * np.exp(-((r - rr + (n2 - 0.5) * 0.06) / w) ** 2)
+    alpha = np.clip(fill + rings, 0, 0.8) * np.clip((1.15 - r) / 0.15, 0, 1)
+    col = np.stack([96 - 30 * rings, 70 - 24 * rings, 36 - 14 * rings], -1)
+    save(_rgba([col[..., 0], col[..., 1], col[..., 2]], alpha), 'decal_water')
+
+def decal_streak():
+    """Rain through the cornice: tea-coloured runs from a sodden band at the top of the wall."""
+    W, H = 256, 512
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = y / H                                         # 0 at the top
+    rng = np.random.default_rng(61)
+    alpha = np.zeros((H, W), np.float32)
+    n = _noise(W, H, 4, 62)
+    band = np.clip((0.22 + (n - 0.5) * 0.12 - t) / 0.08, 0, 1) * 0.45
+    sides = np.clip(np.minimum(x, W - x) / (W * 0.3), 0, 1) ** 1.5
+    alpha += band * sides
+    for i in range(9):
+        cx = 0.5 + rng.normal(0, 0.16); length = rng.uniform(0.35, 0.95); w = rng.uniform(0.008, 0.03)
+        wob = (n - 0.5) * 0.03
+        run = np.exp(-((x / W - cx - wob) / w) ** 2) * np.clip((length - t) / 0.12, 0, 1) * np.clip(t / 0.05, 0, 1)
+        alpha += run * rng.uniform(0.25, 0.5)
+        tip = np.exp(-(((x / W - cx) / (w * 1.8)) ** 2 + ((t - length + 0.02) / 0.02) ** 2))
+        alpha += tip * 0.35
+    save(_rgba((78, 56, 28), np.clip(alpha, 0, 0.75)), 'decal_streak')
+
+def decal_damp():
+    """Rising damp: a stained band with a pale crust of salts along its ragged top edge."""
+    W, H = 1024, 256
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = 1.0 - y / H                                   # 0 at the floor
+    n = _noise(W, H, 5, 71)
+    edge = 0.62 + (n - 0.5) * 0.45
+    below = np.clip((edge - t) / 0.05, 0, 1)
+    salt = np.exp(-((t - edge) / 0.025) ** 2)
+    ends = np.clip(np.minimum(x, W - x) / (W * 0.2), 0, 1) ** 1.5
+    alpha = (below * (0.32 + 0.25 * n) + salt * 0.3) * ends
+    col = np.stack([58 + 120 * salt, 54 + 112 * salt, 34 + 100 * salt], -1)
+    save(_rgba([col[..., 0], col[..., 1], col[..., 2]], np.clip(alpha, 0, 0.7)), 'decal_damp')
+
+def decal_scuff():
+    """Scuffs at a doorway: low black streaks from boots and trunk corners."""
+    W, H = 512, 128
+    img = Image.new('L', (W, H), 0); d = ImageDraw.Draw(img)
+    r = random.Random(81)
+    for i in range(26):
+        x0 = r.uniform(0, W); y0 = r.uniform(H * 0.35, H * 0.95); l = r.uniform(20, 90)
+        d.line([(x0, y0), (x0 + l, y0 + r.uniform(-6, 6))], fill=int(r.uniform(90, 200)), width=int(r.uniform(1, 4)))
+    img = img.filter(ImageFilter.GaussianBlur(1.2))
+    a = np.asarray(img, np.float32) / 255.0
+    ends = np.clip(np.minimum(np.arange(W), W - np.arange(W)) / (W * 0.15), 0, 1)[None, :]
+    save(_rgba((20, 16, 14), a * ends * 0.7), 'decal_scuff')
+
+def decals():
+    decal_soot(); decal_water(); decal_streak(); decal_damp(); decal_scuff()
+
+# --------------------------------------------------------------------------------- costume fabrics
+# Greyscale patterns multiplied over a costume's own colour in game (detail albedo), so one tile
+# serves every colourway. Tileable, 512 px; values stay high so the cloth keeps its colour.
+def _grey(a, name, lo=0.7):
+    a = lo + (1.0 - lo) * np.clip(a, 0, 1)
+    g = (a * 255).astype(np.uint8)
+    save(Image.merge('RGB', [Image.fromarray(g)] * 3), name)
+
+def fabric_tweed():
+    """Herringbone tweed: zig-zag twill columns with the coloured flecks of a country cloth."""
+    S = 512; y, x = np.mgrid[0:S, 0:S].astype(np.float32)
+    cols = 12; cw = S / cols
+    col = np.floor(x / cw); lx = (x % cw) / cw
+    dirn = np.where(col % 2 == 0, 1.0, -1.0)
+    twill = 0.5 + 0.5 * np.sin((y / S * 48 + dirn * lx * 4) * math.tau)
+    seam = np.clip(np.minimum(lx, 1 - lx) / 0.06, 0, 1)
+    n = fbm(S, 16, 3, 91); fleck = (fbm(S, 64, 2, 92) > 0.72).astype(np.float32)
+    _grey(0.55 * twill * seam + 0.35 * n - 0.25 * fleck + 0.15, 'fabric_tweed', 0.66)
+
+def fabric_stripe():
+    """Pyjama stripe: a broad band, a hairline, a broad band, on a slubby cotton ground."""
+    S = 512; y, x = np.mgrid[0:S, 0:S].astype(np.float32)
+    u = (x / S * 6) % 1.0
+    band = ((u > 0.08) & (u < 0.34)).astype(np.float32) + ((u > 0.5) & (u < 0.54)).astype(np.float32) * 0.8
+    slub = fbm(S, 24, 3, 93)
+    _grey(1.0 - band * 0.85 + (slub - 0.5) * 0.1, 'fabric_stripe', 0.42)
+
+def fabric_braid():
+    """Gold braid: rows of chevrons, the way a porter's cuffs and cap band are worked."""
+    S = 512; y, x = np.mgrid[0:S, 0:S].astype(np.float32)
+    rows = 8; ry = (y / S * rows) % 1.0
+    ch = np.abs(((x / S * 16) % 1.0) - 0.5) * 2
+    v = np.abs(((ry + ch * 0.35) % 0.5) - 0.25) * 4
+    _grey(1.0 - v * 0.8 + (fbm(S, 32, 2, 94) - 0.5) * 0.1, 'fabric_braid', 0.55)
+
+def fabric_velvet():
+    """Crushed velvet: the pile catches light in soft drifts."""
+    S = 512
+    n = fbm(S, 3, 5, 95); m = fbm(S, 12, 3, 96)
+    _grey(n * 0.8 + m * 0.3, 'fabric_velvet', 0.72)
+
+def fabric_damask():
+    """Waistcoat damask: the estate's own wallpaper pattern, woven small and in a satin sheen."""
+    src = Image.open(os.path.join(OUT, 'damask_c.png')).convert('L').resize((512, 512), Image.LANCZOS)
+    a = np.asarray(src, np.float32) / 255.0
+    _grey(a, 'fabric_damask', 0.68)
+
+def fabrics():
+    fabric_tweed(); fabric_stripe(); fabric_braid(); fabric_velvet(); fabric_damask()
+
 if __name__ == '__main__':
+    import sys
+    if 'decals' in sys.argv[1:]:
+        decals(); sys.exit(0)
+    if 'fabrics' in sys.argv[1:]:
+        fabrics(); sys.exit(0)
+    decals()
     damask('damask_a', 'a'); damask('damask_b', 'b'); damask('damask_c', 'c')
     rug('rug_hall', (94, 26, 30), (29, 43, 58), (196, 154, 74), 71)
     rug('rug_guest', (35, 56, 74), (91, 30, 30), (185, 160, 106), 73)
@@ -474,3 +627,4 @@ if __name__ == '__main__':
     for i in range(1, 21): plate(i)
     for k, c in {'avery': (91, 107, 51), 'mara': (58, 36, 22), 'porter': (106, 138, 154), 'pip': (58, 106, 90), 'host': (58, 42, 26), 'theo': (60, 80, 110), 'june': (70, 50, 30), 'dancer': (90, 70, 120), 'king': (40, 30, 20)}.items():
         iris(k, c, len(k))
+    fabrics()

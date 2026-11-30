@@ -182,7 +182,7 @@ static func _make(name: String) -> Material:
 		"glass":
 			var g3 := StandardMaterial3D.new(); g3.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; g3.albedo_color = Color(0.8, 0.88, 1.0, 0.18); g3.roughness = 0.04; g3.metallic = 0.0; g3.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX; return g3
 		"crystal":
-			var c := StandardMaterial3D.new(); c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; c.albedo_color = Color(1, 1, 1, 0.5); c.roughness = 0.0; c.metallic = 0.3; c.emission_enabled = true; c.emission = Color(1.0, 0.9, 0.75); c.emission_energy_multiplier = 0.25; return c
+			var c := StandardMaterial3D.new(); c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; c.albedo_color = Color(1, 1, 1, 0.5); c.roughness = 0.0; c.metallic = 0.3; c.metallic_specular = 1.0; c.emission_enabled = true; c.emission = Color(1.0, 0.9, 0.75); c.emission_energy_multiplier = 0.25; return c
 		"window_night":
 			# dark, rain-streaked night glass: reflective, with the faint blue of the storm outside
 			var w := StandardMaterial3D.new(); w.albedo_color = Color(0.025, 0.04, 0.07); w.roughness = 0.04; w.metallic = 0.55

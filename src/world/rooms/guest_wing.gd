@@ -120,6 +120,9 @@ static func _guest_room(world: World) -> void:
 	r.updaters.append(func(_dt: float, t: float) -> void:
 		var rc: Node3D = world.refs.rocking_chair
 		if rc: rc.rotation.x = sin(t * 1.3) * (0.07 if world.refs.get("rocker_active", false) else 0.015))
+	# her steamer trunk, half packed for a night she meant to leave at midnight
+	Props.steamer_trunk(B, {"pos": Vector3(-23.48, 0, -1.55), "ry": PI * 0.5})
+	Props.hat_box(B, {"pos": Vector3(-23.2, 0, -0.62), "ry": 0.4}, {"color": Color(0.62, 0.72, 0.74), "ajar": 0.35})
 	Props.model(B, "ClassicNightstand_01", {"pos": Vector3(-23.3, 0, -3.5)})
 	Props.candle(B, {"pos": Vector3(-23.3, 0.7, -3.5)}, {"lit": true, "h": 0.14})
 	Props.rug(B, {"pos": Vector3(-20.5, 0, -0.6)}, {"w": 3.2, "d": 2.4, "mat": "rug_guest"})
@@ -146,7 +149,9 @@ static func _cloakroom(world: World) -> void:
 	B.collider_box(-32, 5.5, -29.1, 5.8, -1, 4); B.collider_box(-27.9, 5.5, -24, 5.8, -1, 4)
 	Props.counter(B, {"pos": Vector3(-29.6, 0, 9.0)}, 4.6, 0.7)
 	world.refs.counter_pos = Vector3(-29.6, 1.1, 8.3)
-	var north := Props.hook_rail(B, {"pos": Vector3(-31.3, 1.95, 13.95), "ry": PI}, 10, 0.7, 1, [7])
+	# turned to face the room, the rail's hooks run westward from its start, so it starts at the
+	# east end (it used to start at the west end, which put hooks 2-10, hook 7 included, in the wall)
+	var north := Props.hook_rail(B, {"pos": Vector3(-24.9, 1.95, 13.95), "ry": PI}, 10, 0.7, 1, [7])
 	var west := Props.hook_rail(B, {"pos": Vector3(-31.95, 1.95, 12.6), "ry": PI * 0.5}, 6, 0.75, 11)
 	world.refs.hooks = north + west
 	for h in north:
@@ -165,6 +170,14 @@ static func _cloakroom(world: World) -> void:
 	lamp.light(Vector3(0, 0.2, 0.15), {"color": Color(0.78, 1.0, 0.65), "energy": 1.1, "range": 6.0, "priority": 2.0, "glow_size": 0.6})
 	Props.model(B, "ornate_mirror_01", {"pos": Vector3(-24.03, 1.6, 11.5), "ry": -PI * 0.5, "scale": 1.6}, {"collide": false})
 	Props.umbrella_stand(B, {"pos": Vector3(-24.6, 0, 6.6)})
+	# a lady's white kid opera glove, dropped over the counter's edge on the way to the ballroom
+	var glove := Props.P.new(B, {"pos": Vector3(-28.95, 0, 8.6)})
+	glove.tube([Vector3(0.05, 1.115, 0.28), Vector3(0.0, 1.12, 0.05), Vector3(-0.03, 1.07, -0.035), Vector3(-0.04, 0.9, -0.04)], 0.022, MaterialLib.color(Color(0.93, 0.9, 0.83), 0.7), {"seg": 12, "radial": 7, "taper": 0.75})
+	for i in 4: glove.sph(0.009, MaterialLib.color(Color(0.93, 0.9, 0.83), 0.7), Vector3(-0.055 + i * 0.012, 0.87, -0.04), Vector3(1, 2.4, 1))
+	# hat boxes waiting under the rail for owners who never came back for them
+	Props.hat_box(B, {"pos": Vector3(-30.9, 0, 13.35)}, {"color": Color(0.71, 0.4, 0.44)})
+	Props.hat_box(B, {"pos": Vector3(-30.9, 0.27, 13.35), "ry": 0.7}, {"color": Color(0.85, 0.78, 0.6), "r": 0.17, "h": 0.18})
+	Props.hat_box(B, {"pos": Vector3(-30.3, 0, 13.4), "ry": 1.3}, {"color": Color(0.34, 0.45, 0.6), "r": 0.18, "ajar": 0.3})
 	var lad := Props.P.new(B, {"pos": Vector3(-25.2, 0, 13.3), "ry": 0.2})
 	for s in [-1, 1]: lad.box(Vector3(0.05, 3.0, 0.05), "oak", Vector3(s * 0.22, 1.45, 0), Vector3(-0.18, 0, 0))
 	for i in 8: lad.box(Vector3(0.44, 0.04, 0.04), "oak", Vector3(0, 0.3 + i * 0.34, 0.05 - i * 0.06))
