@@ -23,6 +23,10 @@ var input_enabled := true
 
 func _ready() -> void:
 	top_level = true
+	# The rig is driven every rendered frame in _process, so it stays out of physics interpolation:
+	# interpolated, the renderer would draw the spring arm's tick-time pose and every cinematic
+	# camera (the intro, the front door, framed dialogue) would be lost under the follow camera.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	arm = SpringArm3D.new(); arm.collision_mask = 1; arm.margin = 0.15
 	var sh := SphereShape3D.new(); sh.radius = 0.18; arm.shape = sh
 	add_child(arm)
@@ -87,10 +91,13 @@ func _process(dt: float) -> void:
 	cam.fov = lerpf(base_fov, 46.0, focus)
 	_shake = maxf(0.0, _shake - dt * 2.5)
 	cam.h_offset = 0.0
-	cam.rotation = Vector3(randf_range(-1, 1) * _shake * 0.02, randf_range(-1, 1) * _shake * 0.02, 0) if _shake > 0.0 else Vector3.ZERO
+	var shake := Basis.from_euler(Vector3(randf_range(-1, 1) * _shake * 0.02, randf_range(-1, 1) * _shake * 0.02, 0)) if _shake > 0.0 else Basis()
 	_blend = move_toward(_blend, 1.0 if _cine else 0.0, dt * 0.9)
+	# place the camera ourselves every frame (the spring arm only updates on physics ticks)
+	var follow := arm.global_transform * Transform3D(shake, Vector3(0, 0, arm.get_hit_length()))
 	if _blend > 0.0:
 		var k := _blend * _blend * (3.0 - 2.0 * _blend)
-		var follow := arm.global_transform * Transform3D(Basis(), Vector3(0, 0, arm.get_hit_length()))
 		cam.global_transform = follow.interpolate_with(_cine_xf, k)
 		cam.fov = lerpf(cam.fov, _cine_fov, k)
+	else:
+		cam.global_transform = follow

@@ -86,6 +86,10 @@ tools/export_all.sh
 - `SurfaceTool.append_from` drops non-indexed meshes merged with indexed ones (boxes, quads): every
   generated mesh must call `st.index()` before commit. Mirrored (negative-scale) parts in a batch
   need flipped winding; `RoomBuilder.add_static` does this.
+- Physics interpolation is on: anything moved in `_process` (the camera rig) must set
+  `physics_interpolation_mode = OFF`, or the renderer draws its physics-tick pose instead.
+  (This hid every cinematic camera until 0.3.2.) Reading a transform right after
+  `await process_frame` gives the pre-`_process` value, so don't debug cameras that way.
 - Characters render on visual layer 2 (`Character.VISUAL_LAYER`); world decals use cull mask 1.
 - `beauty.tscn -- --arch=1` renders joinery close-ups with a fill lamp (avatar hidden).
 

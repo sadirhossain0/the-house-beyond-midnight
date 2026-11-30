@@ -51,6 +51,10 @@ Released so far as 0.3.1.
   one-click GitHub Actions workflow.
 
 **Fixes**
+- **Story camera shots now play.** The intro on the drive, the front door opening, the ballroom
+  reveal and every framed conversation were meant to cut to composed camera angles. With physics
+  interpolation on, the renderer kept drawing the spring arm's follow camera instead, so those
+  shots never appeared. The camera rig now drives itself every frame outside interpolation.
 - Arched tops of windows and mirrors, the ballroom's ceiling mural, puddles and several other
   flat shapes were facing the wrong way and didn't render; they now do.
 - Chandelier arms, sconce arms and garlands were inside out (lit from within); fixed.

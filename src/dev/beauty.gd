@@ -1,6 +1,16 @@
 extends "res://src/dev/playtest.gd"
 ## Beauty shots from inside the running game: Avery in the foreground, facing the lens, with the
 ## room and its cast behind. godot --path . res://src/dev/beauty.tscn -- --out=/tmp/beauty --preset=high
+## The shot's camera, re-applied every frame: a framed line of dialogue ending elsewhere would
+## otherwise release the cinematic camera back to the follow camera mid-shot.
+var _hold := []
+
+func _process(dt: float) -> void:
+	super(dt)
+	if _hold.size() == 3 and gs and gs.player:
+		gs.player.rig.cinematic(_hold[0], _hold[1], _hold[2])
+		gs.player.rig._blend = 1.0
+
 func run() -> void:
 	await idle()
 	gs.hud.visible = false
@@ -38,8 +48,8 @@ func run() -> void:
 		var av: Character = gs.player.avatar
 		av.expression = "happy" if not p[7] else "determined"
 		var look: Vector3 = pos + Vector3(0, 0.75, 0) + (behind - pos).normalized() * 0.8
-		cam.cinematic(cpos, look, 50.0)
-		cam._blend = 1.0
+		await idle()   # let any scene the room triggers play out first
+		_hold = [cpos, look, 50.0]
 		for i in 36:
 			av._idle_t = -100.0; av._idle_special = 0.0
 			av.look_at_target = cpos
@@ -81,9 +91,9 @@ func arch_shots() -> void:
 		stand.y = v[5] if v.size() > 5 else 0.05
 		await go(stand, atan2(-back.x, -back.z))
 		gs.world.set_current(v[1], true)
+		await idle()
 		gs.player.avatar.visible = false
 		lamp.global_position = cpos + Vector3(0, 0.3, 0)
-		cam.cinematic(cpos, look, 55.0)
-		cam._blend = 1.0
+		_hold = [cpos, look, 55.0]
 		for i in 30: await get_tree().process_frame
 		await shot(v[0])
