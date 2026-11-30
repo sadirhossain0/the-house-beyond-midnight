@@ -46,11 +46,11 @@ You'll need a graphics card with Vulkan support (most from 2016 onward), 8 GB of
 <table>
   <tr>
     <td><img src="docs/media/house.jpg" alt="Avery outside Ashcombe House in the rain, lantern lit"></td>
-    <td><img src="docs/media/hall.jpg" alt="The entrance hall: imperial staircase, Grand Clock and portraits"></td>
+    <td><img src="docs/media/hall.jpg" alt="Avery at the foot of the imperial staircase, the glazed Grand Clock and family portraits above"></td>
   </tr>
   <tr>
     <td align="center"><sub>Arriving at 11:59 in the rain</sub></td>
-    <td align="center"><sub>The entrance hall and the Grand Clock</sub></td>
+    <td align="center"><sub>The entrance hall, the Grand Clock stopped at 11:59</sub></td>
   </tr>
   <tr>
     <td><img src="docs/media/ballroom_then.jpg" alt="The Grand Ballroom on the sealed night, masked dancers frozen mid-waltz"></td>
@@ -62,11 +62,19 @@ You'll need a graphics card with Vulkan support (most from 2016 onward), 8 GB of
   </tr>
   <tr>
     <td><img src="docs/media/hall_lantern.jpg" alt="Avery raising the Gloam Lantern by the reception desk"></td>
-    <td><img src="docs/media/corridor.jpg" alt="The guest wing corridor with Pip hiding at the far end"></td>
+    <td><img src="docs/media/corridor.jpg" alt="Avery with the Gloam Lantern in the panelled guest wing corridor, Pip floating at the far end"></td>
   </tr>
   <tr>
     <td align="center"><sub>Raising the Gloam Lantern</sub></td>
     <td align="center"><sub>The guest wing, where Pip hides from the light</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/detail_clock.jpg" alt="The Grand Clock's glazed case: the stopped pendulum, brass weights and escapement wheel behind the glass"></td>
+    <td><img src="docs/media/detail_harp.jpg" alt="The ballroom harp with a crowned capital and red and blue marker strings, by the panelled wainscot"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The pendulum that trembles but won't swing</sub></td>
+    <td align="center"><sub>The band's harp, its C strings red and F strings blue</sub></td>
   </tr>
 </table>
 
