@@ -29,7 +29,7 @@ Windows, macOS, Linux, Android. Console (Switch Lite, PS4) = profiles and notes 
 - Big downloads are fine; quality over size.
 - Next update priority (user's words): "improve models, environments and everything that we can".
   That's `docs/ROADMAP.md` section 2.0, then animation and sound.
-- Keep the GitHub page professional: screenshots in `docs/media/` (plain git, not LFS) and the
+- Keep the GitHub page professional: screenshots in `docs/media/` (JPEGs, stored in LFS like all images; GitHub renders them) and the
   README gallery updated when visuals change.
 
 ## Layout
@@ -97,7 +97,7 @@ tools/export_all.sh
 
 - Push to `main` of `sadirhossain0/the-house-beyond-midnight`. Binaries go through Git LFS
   (`.gitattributes`); the environment allows `lfs.github.com`. README images live in `docs/media/`
-  in plain git.
+  (LFS-tracked JPEGs; GitHub renders them on the page).
 - This cloud session **cannot** create GitHub releases or change repository settings (description,
   topics, social preview): the GitHub proxy returns 403. Releases are made by the
   **"Build and release"** workflow (`.github/workflows/release.yml`); start it with
