@@ -4,9 +4,10 @@ Read this first in every session. Plans for the next updates are in `docs/ROADMA
 **Update 2 is in progress** (the user said to do everything we can). Done so far: lip sync from the
 voice synth's vowels, character foley, dust motes in the lantern beam; from 2.0, swept period
 mouldings (`src/world/mouldings.gd` + `MeshKit.sweep`), wear decals (Now state only), faceted
-chandelier crystals, story clutter (trunk, luggage, pigeonholes, hat boxes). Next in 2.0: character
-models (hair, hands, painted fabric atlases), hero props (Grand Clock, piano), exterior, LOD/budgets;
-then the rest of 2.1–2.3. Log progress in `CHANGELOG.md` under "Unreleased".
+chandelier crystals, story clutter (trunk, luggage, pigeonholes, hat boxes), Grand Clock case, piano
+interior, harp, clipped hedges, woven costume patterns (runtime detail albedo, `Character.PATTERNS`).
+Released as 0.3.1 (also fixes the hook-7 cloakroom soft-lock). Next in 2.0: character models (hair,
+hands, topology), exterior (terrain, trees, fountain), LightmapGI, LOD/budgets; then 2.1–2.3. Log progress in `CHANGELOG.md` under "Unreleased".
 
 ## What this is
 

@@ -667,6 +667,25 @@ static func pigeonholes(B: RoomBuilder, at: Dictionary, cols := 5, rows := 4) ->
 				p.box(Vector3(0.13, 0.085, 0.003), "paper", c + Vector3((rng.randf() - 0.5) * 0.02, 0.045, -0.03 + k * 0.012), Vector3(-0.22 - rng.randf() * 0.15, (rng.randf() - 0.5) * 0.1, 0))
 			if rng.randf() < 0.25: p.cyl(0.012, 0.012, 0.004, wax, c + Vector3(0, 0.05, -0.02 + n * 0.012), Vector3(PI * 0.5 - 0.3, 0, 0), {"seg": 10})
 
+## A clipped yew hedge: shoulders rounded by the shears, the faces lumpy with growth since the
+## gardener stopped coming. along_x: the hedge runs along X (else along Z).
+static func hedge(B: RoomBuilder, center: Vector3, length: float, h := 2.4, d := 1.4, along_x := true) -> void:
+	var size := Vector3(length, h, d)
+	var segs := Vector3i(maxi(4, int(length * 2.0)), 8, 6)
+	var fn := func(v: Vector3) -> Vector3:
+		var hy := h * 0.5; var hd := d * 0.5
+		var top := clampf((v.y - (hy - 0.45)) / 0.45, 0.0, 1.0)
+		var shrink := 1.0 - 0.22 * top * top
+		var lump := 0.07 * (sin(v.x * 2.7 + v.z * 1.9) * sin(v.y * 3.9 + v.x * 1.1) + 0.6 * sin(v.x * 7.3 + v.y * 5.3 + v.z * 3.1))
+		var out := Vector3(v.x, v.y, v.z * shrink)
+		if absf(v.z) > hd * 0.99: out.z += signf(v.z) * lump
+		if v.y > hy * 0.99: out.y += lump * 0.6 - 0.08 * pow(absf(v.z) / hd, 2.0)
+		return out
+	var mesh := MeshKit.displaced_box(size, segs, fn, "hedge%.1f:%.1f:%.1f" % [length, h, d])
+	var basis := Basis() if along_x else Basis(Vector3.UP, PI * 0.5)
+	B.add_static(mesh, "hedge", Transform3D(basis, center))
+	B.collider(center, Vector3(length, h, d) if along_x else Vector3(d, h, length))
+
 static func tea_trolley(B: RoomBuilder, at: Dictionary) -> Dictionary:
 	var p := P.new(B, at)
 	for y in [0.25, 0.75]: p.box(Vector3(0.95, 0.03, 0.55), "mahogany", Vector3(0, y, 0))
@@ -745,7 +764,33 @@ static func grand_piano(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 		shape.append(Vector2(0.05 - t2 * 0.8, -1.5 - sin(t2 * PI) * 0.4))
 	shape.append(Vector2(-0.75, -1.9))
 	var body := MeshKit.extrude(shape, 0.32, "piano")
-	p.put(body, mat_l, p.t(Vector3(0, 0.98, 0), Vector3(PI * 0.5, 0, 0)))
+	var case_xf := p.t(Vector3(0, 0.98, 0), Vector3(PI * 0.5, 0, 0))
+	p.put(body, mat_l, case_xf)
+	# a gilt bead round the top and bottom of the lacquered rim
+	var bead := Mouldings.build([Mouldings.arc(Vector2(0.0, 0.012), 0.012, PI * 0.5, -PI * 0.5, 6)])
+	var rim := MeshKit.sweep(bead, shape, true, "piano_bead")
+	p.put(rim, "gilt", case_xf)
+	p.put(rim, "gilt", case_xf * Transform3D(Basis(), Vector3(0, 0, 0.296)))
+	# under the lid: a spruce soundboard, the gilt iron frame, and strings running from the
+	# keyboard to the curve of the case, long in the bass, short in the treble
+	var inner := PackedVector2Array()
+	for v in shape: inner.append(v * 0.94 + Vector2(0.0, -0.06))
+	p.put(MeshKit.extrude(inner, 0.01, "piano_board"), MaterialLib.color(Color(0.72, 0.55, 0.32), 0.6), case_xf * Transform3D(Basis(), Vector3(0, 0, -0.004)))
+	var plate := PackedVector2Array()
+	for v in inner: plate.append(Vector2(v.x * 0.92, maxf(v.y * 0.92, -1.25)))
+	p.put(MeshKit.extrude(plate, 0.012, "piano_plate"), "gilt_dull", case_xf * Transform3D(Basis(), Vector3(0, 0, -0.016)))
+	var steel := MaterialLib.color(Color(0.78, 0.78, 0.8), 0.25, 0.9)
+	var copper := MaterialLib.color(Color(0.72, 0.42, 0.22), 0.3, 0.9)
+	for i in 44:
+		var x := -0.66 + i * 0.03
+		var far := 0.0
+		for e in shape.size():   # how far back the case reaches at this x
+			var a := shape[e]; var b := shape[(e + 1) % shape.size()]
+			if (a.x - x) * (b.x - x) <= 0.0 and absf(b.x - a.x) > 0.0001:
+				far = minf(far, lerpf(a.y, b.y, (x - a.x) / (b.x - a.x)))
+		var length := absf(far) - 0.2
+		if length < 0.1: continue
+		p.box(Vector3(0.0035, 0.0035, length), copper if i < 12 else steel, Vector3(x, 1.0, -0.12 - length * 0.5), Vector3.ZERO, {"shadow": false})
 	var lid := MeshKit.extrude(shape, 0.025, "pianolid")
 	p.put(lid, mat_l, p.t(Vector3(0.75, 1.0, 0), Vector3(PI * 0.5, 0, 0.1 if o.get("broken", false) else 0.62)))
 	if not o.get("broken", false): p.cyl(0.012, 0.012, 0.85, "brass", Vector3(0.62, 1.32, -0.9), Vector3(0, 0, -0.3))
@@ -759,6 +804,7 @@ static func grand_piano(B: RoomBuilder, at: Dictionary, o := {}) -> Dictionary:
 	for xz in [[-0.62, 0.05], [0.62, 0.05], [-0.4, -1.75]]:
 		p.lathe([[0.0, 0], [0.06, 0], [0.05, 0.2], [0.08, 0.5], [0.06, 0.66], [0.0, 0.66]], mat_l, Vector3(xz[0], 0, xz[1]), Vector3.ZERO, Vector3.ONE, {"seg": 10})
 	p.box(Vector3(0.2, 0.4, 0.04), mat_l, Vector3(0, 0.35, -0.2))
+	for k in 3: p.box(Vector3(0.035, 0.012, 0.11), "brass", Vector3((k - 1) * 0.06, 0.06, -0.12), Vector3(0.12, 0, 0))
 	p.box(Vector3(0.7, 0.3, 0.02), mat_l, Vector3(0, 1.14, -0.05), Vector3(-0.25, 0, 0))
 	p.collide(-0.8, -1.95, 0.8, 0.35, 0, 1.4)
 	return {"desk": p.world(Vector3(0, 1.2, 0.0))}
@@ -769,10 +815,18 @@ static func harp(B: RoomBuilder, at: Dictionary) -> void:
 	p.tube([Vector3(0, 0.1, 0.2), Vector3(0, 0.9, 0.25), Vector3(0, 1.6, 0.15), Vector3(0, 1.85, 0.0)], 0.05, "gilt", {"seg": 16})
 	p.tube([Vector3(0, 1.85, 0.0), Vector3(0, 1.75, -0.35), Vector3(0, 1.45, -0.55), Vector3(0, 1.4, -0.75)], 0.04, "gilt", {"seg": 16})
 	p.tube([Vector3(0, 0.12, -0.15), Vector3(0, 0.8, -0.4), Vector3(0, 1.4, -0.75)], 0.06, "walnut", {"seg": 16})
-	for i in 14:
-		var t := float(i) / 13.0
+	# a crowned capital on the column, and thirty strings coloured the way a harpist finds their
+	# place: every C red, every F a dark blue, the rest gut-coloured
+	p.lathe([[0.0, 0], [0.07, 0.0], [0.09, 0.05], [0.06, 0.1], [0.1, 0.16], [0.03, 0.2], [0.0, 0.22]], "gilt", Vector3(0, 1.8, 0.02))
+	for k in 5: p.sph(0.02, "gilt", Vector3(cos(k * TAU / 5) * 0.08, 1.98, 0.02 + sin(k * TAU / 5) * 0.08))
+	var gut := MaterialLib.color(Color(0.86, 0.8, 0.66), 0.5)
+	var red := MaterialLib.color(Color(0.72, 0.08, 0.1), 0.45)
+	var blue := MaterialLib.color(Color(0.1, 0.13, 0.42), 0.45)
+	for i in 30:
+		var t := float(i) / 29.0
 		var zt := 0.12 - t * 0.85; var yb := 0.15 + t * 1.2; var yt := 1.78 - t * 0.35
-		p.cyl(0.003, 0.003, yt - yb, "silver", Vector3(0, (yt + yb) * 0.5, zt * 0.7 + 0.02), Vector3.ZERO, {"seg": 3})
+		var m: Material = red if i % 7 == 0 else (blue if i % 7 == 3 else gut)
+		p.cyl(0.0028, 0.0028, yt - yb, m, Vector3(0, (yt + yb) * 0.5, zt * 0.7 + 0.02), Vector3.ZERO, {"seg": 3})
 	p.collide(-0.2, -0.8, 0.2, 0.3, 0, 2)
 
 static func round_table(B: RoomBuilder, at: Dictionary, o := {}) -> void:

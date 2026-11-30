@@ -2,6 +2,8 @@
 
 ## Unreleased (Update 2, in progress)
 
+Released so far as 0.3.1.
+
 - **Lip sync.** Mouths now take the shape of the vowel being spoken (open for "ah", round for "oo",
   wide for "ee", closed between words), driven by the voice synthesiser's own syllable data.
 - **Foley.**
@@ -29,6 +31,13 @@
 - **The Grand Clock** is rebuilt as a glazed case. You can now see the trembling pendulum, the
   brass weights on their chains and the escapement wheel behind the glass; before, the pendulum
   was hidden inside a solid trunk. The hood has a moulded cornice and a swan-neck pediment.
+- **The grand piano** has a gilt bead round its lacquered rim, and under the lid a spruce
+  soundboard, a gilt frame and strings that follow the curve of the case (copper in the bass).
+  Its lyre has three brass pedals.
+- **The harp** has a crowned capital and thirty strings, coloured the way a harpist finds their
+  place: every C red, every F dark blue.
+- **Hedges** along the drive are clipped yew, with shoulders rounded by the shears and faces
+  lumpy with thirty years' growth, where before they were flat boxes.
 - **Woven costumes.** Patterns are woven over each costume's own colour:
   - Avery's field coat is herringbone tweed, and the nightcap outfit is striped pyjamas.
   - The Host and Edmund Ashcombe wear waistcoats cut from the house's own damask.

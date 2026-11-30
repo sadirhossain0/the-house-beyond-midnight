@@ -22,7 +22,11 @@ func run() -> void:
 		["ballroom_host", "ballroom", Vector3(31.6, 0.05, 5.0), Vector3(33.6, 0.9, 6.0), 2.6, 1.0, 0.5, false],
 		["balcony", "balcony", Vector3(24.0, 0.05, 20.6), Vector3(25.0, 0.9, 22.6), 2.4, 0.7, 0.5, false],
 	]
+	var only := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--only="): only = a.substr(7)
 	for p in poses:
+		if only != "" and not (p[0] in only.split(",")): continue
 		if p[1] == "ballroom": gs.world.set_room_state("ballroom", "then")
 		var pos: Vector3 = p[2]; var behind: Vector3 = p[3]
 		var away := (pos - behind); away.y = 0; away = away.normalized().rotated(Vector3.UP, p[5])
@@ -49,6 +53,7 @@ func arch_shots() -> void:
 	var cam := gs.player.rig
 	var lamp := OmniLight3D.new()   # a photographer's lamp so the joinery reads; not in the game
 	lamp.light_color = Color(1.0, 0.82, 0.6); lamp.light_energy = 1.6; lamp.omni_range = 9.0; lamp.shadow_enabled = true
+	lamp.visible = not ("--lamp=0" in OS.get_cmdline_user_args())   # --lamp=0: the game's own lighting only
 	gs.world.add_child(lamp)
 	# [name, room, state, camera, look at]
 	var views := [
@@ -61,6 +66,8 @@ func arch_shots() -> void:
 		["arch_desk", "hall", "", Vector3(-5.4, 1.65, 11.0), Vector3(-6.6, 1.2, 13.6)],
 		["arch_trunk", "guestroom", "", Vector3(-21.4, 1.35, -0.2), Vector3(-23.5, 0.6, -1.55)],
 		["arch_cloak", "cloakroom", "", Vector3(-27.6, 1.35, 7.3), Vector3(-29.4, 0.9, 9.0)],
+		["arch_piano", "ballroom", "then", Vector3(30.2, 2.3, -0.4), Vector3(32.2, 1.0, -3.1)],
+		["arch_harp", "ballroom", "then", Vector3(36.9, 2.2, 11.0), Vector3(38.8, 1.8, 12.6)],
 	]
 	var only := ""
 	for a in OS.get_cmdline_user_args():
