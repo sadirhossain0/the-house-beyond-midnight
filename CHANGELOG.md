@@ -2,7 +2,7 @@
 
 ## Unreleased (Update 2, in progress)
 
-Released so far as 0.3.1 and 0.3.2.
+Released so far as 0.3.1, 0.3.2 and 0.4.0 (spoken voices and the gilt interface).
 
 - **Spoken English, for everyone.** Every line of dialogue is now voiced:
   - Each character has a voice of their own. Avery's is British and pitched between a woman's and a

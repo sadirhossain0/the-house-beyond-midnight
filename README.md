@@ -114,7 +114,10 @@ You'll need a graphics card with Vulkan support (most from 2016 onward), 8 GB of
   - Dance the last waltz on the beat.
 - **Music.** "The Ashcombe Waltz", arranged for every room with adaptive layers. In Chapter Two the
   puzzle *is* the music: in the fourth bar, the third beat never comes.
-- **Voices.** Synthesised for each character, speaking an invented language. No text-to-speech.
+- **Voices.** Every line is spoken in English, each character with a voice of their own, and the
+  ghosts with the echo of the room they haunt. A narrator reads objectives, hints and tips. The
+  voices are generated offline with Kokoro, an open text-to-speech model; the original
+  invented-language voices are still there in Settings.
 - **Extras.**
   - Wardrobe outfits.
   - Cheat codes written in lantern light.
@@ -125,8 +128,11 @@ You'll need a graphics card with Vulkan support (most from 2016 onward), 8 GB of
   - A full restore code, and a short *Midnight Code* you can write down.
 
 <p align="center">
+  <img src="docs/media/hud.jpg" alt="In-game interface: the Night Porter's line in a gilt-framed dialogue box with a brass nameplate, clue and hint cards, and the objective" width="98%">
+</p>
+<p align="center">
   <img src="docs/media/loading.jpg" alt="Loading screen: the Grand Clock held at 11:59" width="49%">
-  <img src="docs/media/settings.jpg" alt="Settings menu with graphics presets" width="49%">
+  <img src="docs/media/settings.jpg" alt="Audio settings in a gilt frame: volumes, spoken English or invented-language voices, the narrator, subtitles" width="49%">
 </p>
 
 ## Settings and accessibility
@@ -187,7 +193,9 @@ Every generated asset has a script that rebuilds it:
 | Avery's car | `python3 tools/blender/car.py` | Blender `bpy` |
 | Music | `python3 tools/audio/compose.py` | FluidSynth, FluidR3 GM |
 | Sound effects and ambience | `python3 tools/audio/sfx.py` | numpy, scipy |
-| Voices | `python3 tools/audio/voices.py` | numpy, scipy |
+| Invented-language voices | `python3 tools/audio/voices.py` | numpy, scipy |
+| Spoken English voice-over | `python3 tools/audio/vo.py` | `kokoro-onnx`, ffmpeg (downloads the model) |
+| Interface frames | `python3 tools/textures/ui_frames.py` | Pillow, numpy |
 
 ### Automated playthrough
 

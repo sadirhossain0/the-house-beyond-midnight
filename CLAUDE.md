@@ -6,7 +6,8 @@ voice synth's vowels, character foley, dust motes in the lantern beam; from 2.0,
 mouldings (`src/world/mouldings.gd` + `MeshKit.sweep`), wear decals (Now state only), faceted
 chandelier crystals, story clutter (trunk, luggage, pigeonholes, hat boxes), Grand Clock case, piano
 interior, harp, clipped hedges, woven costume patterns (runtime detail albedo, `Character.PATTERNS`).
-Released as 0.3.1 (also fixes the hook-7 cloakroom soft-lock). Next in 2.0: character models (hair,
+Released as 0.3.1 (hook-7 soft-lock fix), 0.3.2 (cinematic cameras), 0.4.0 (spoken English
+voice-over for every line, narrator, gilt UI frames). Next in 2.0: character models (hair,
 hands, topology), exterior (terrain, trees, fountain), LightmapGI, LOD/budgets; then 2.1–2.3. Log progress in `CHANGELOG.md` under "Unreleased".
 
 ## What this is

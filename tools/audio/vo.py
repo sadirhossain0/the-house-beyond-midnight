@@ -110,6 +110,8 @@ def find_lines():
             for m in re.finditer(r'choose\(\s*"(\w+)"\s*,\s*' + STR, raw):
                 for t in expand(unescape(m.group(2)), raw):
                     lines += [('avery', t, 'curious'), ('mara', t, 'curious')]
+            for m in re.finditer(r'_got_fragment\(\s*"\w+"\s*,\s*' + STR, raw):   # Avery remarks on a sheet of music
+                t = unescape(m.group(1)); lines += [('avery', t, 'curious'), ('mara', t, 'curious')]
             for m in re.finditer(r'Audio\.narrate\(\s*' + STR, raw):
                 lines.append(('narrator', unescape(m.group(1)), ''))
             for m in re.finditer(r'Audio\.line\(\s*"(\w+)"\s*,\s*' + STR, raw):

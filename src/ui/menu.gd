@@ -629,6 +629,8 @@ func _page_credits(v: VBoxContainer) -> void:
 Built with Godot Engine 4 (MIT licence) and Blender.
 Textures, HDRI skies and furniture models from Poly Haven (polyhaven.com), released under CC0. Thank you to everyone who contributes there.
 Fonts: Cinzel and Cinzel Decorative by Natanael Gama; Alegreya by Juan Pablo del Peral (Huerta Tipográfica); IM Fell English SC by Igino Marini. All under the SIL Open Font License.
+Music rendered with the FluidR3 GM soundfont by Frank Wen (MIT licence).
+Spoken voices generated with Kokoro-82M by hexgrad (Apache 2.0 licence), cast and treated for each character.
 Characters, rooms, music, sound and voices were built for this game.
 
 No ghosts were harmed. Several were settled."""

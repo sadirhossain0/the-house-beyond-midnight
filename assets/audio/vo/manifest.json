@@ -67,6 +67,10 @@
   "sig": "[\"Eleven fifty-nine again. Somebody in this house really hates midnight.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Eleven fifty-nine again. Somebody in this house really hates midnight."
  },
+ "avery/279fee85ca70880a": {
+  "sig": "[\"A sun in the corner. Somebody hid this deliberately.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A sun in the corner. Somebody hid this deliberately."
+ },
  "avery/29380631ff3a5c74": {
   "sig": "[\"The flute part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "The flute part, in its place. You can almost hear it."
@@ -94,6 +98,10 @@
  "avery/38739b9de0f5a6e4": {
   "sig": "[\"Which sheet goes on the violin stand?\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Which sheet goes on the violin stand?"
+ },
+ "avery/3a36354790b424d2": {
+  "sig": "[\"Torn from the score. A crescent moon drawn in the corner, in the same ink as the notes.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Torn from the score. A crescent moon drawn in the corner, in the same ink as the notes."
  },
  "avery/3bbf9482add8646a": {
   "sig": "[\"He hums before he moves. And he can't take his eyes off the band.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
@@ -138,6 +146,10 @@
  "avery/7373f8d1a3267389": {
   "sig": "[\"Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it.\", \"delighted\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it."
+ },
+ "avery/7443ff4bb0f4efbb": {
+  "sig": "[\"The dancer's hand is ice-cold and doesn't let go until I say 'thank you'. Manners.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The dancer's hand is ice-cold and doesn't let go until I say 'thank you'. Manners."
  },
  "avery/78e277842cdbc55f": {
   "sig": "[\"Right. Notebook. Two facts about time, side by side.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
@@ -439,6 +451,10 @@
   "sig": "[\"Eleven fifty-nine again. Somebody in this house really hates midnight.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Eleven fifty-nine again. Somebody in this house really hates midnight."
  },
+ "mara/279fee85ca70880a": {
+  "sig": "[\"A sun in the corner. Somebody hid this deliberately.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A sun in the corner. Somebody hid this deliberately."
+ },
  "mara/291b1be188d344f8": {
   "sig": "[\"Go on. Hold it up. I'll count you in.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Go on. Hold it up. I'll count you in."
@@ -470,6 +486,10 @@
  "mara/38739b9de0f5a6e4": {
   "sig": "[\"Which sheet goes on the violin stand?\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Which sheet goes on the violin stand?"
+ },
+ "mara/3a36354790b424d2": {
+  "sig": "[\"Torn from the score. A crescent moon drawn in the corner, in the same ink as the notes.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Torn from the score. A crescent moon drawn in the corner, in the same ink as the notes."
  },
  "mara/3bbf9482add8646a": {
   "sig": "[\"He hums before he moves. And he can't take his eyes off the band.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
@@ -514,6 +534,10 @@
  "mara/7373f8d1a3267389": {
   "sig": "[\"Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it.\", \"delighted\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
   "text": "Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it."
+ },
+ "mara/7443ff4bb0f4efbb": {
+  "sig": "[\"The dancer's hand is ice-cold and doesn't let go until I say 'thank you'. Manners.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The dancer's hand is ice-cold and doesn't let go until I say 'thank you'. Manners."
  },
  "mara/754d065a6fbf0dc7": {
   "sig": "[\"... -ight! Oh! Oh my goodness. Where did the audience go?\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
