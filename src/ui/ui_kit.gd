@@ -29,13 +29,14 @@ static func theme() -> Theme:
 	var t := Theme.new()
 	t.default_font = font("body")
 	t.default_font_size = 22
-	var panel := style(INK, GOLD_DIM, 1, 6)
+	# gilt-and-lacquer frames for every panel and button (see tools/textures/ui_frames.py)
+	var panel := frame("panel", 62.0, 34.0, 30.0)
 	t.set_stylebox("panel", "PanelContainer", panel)
 	t.set_stylebox("panel", "Panel", panel)
-	var bn := style(Color(0.1, 0.11, 0.15, 0.9), Color(0.4, 0.34, 0.24), 1, 4, 14, 8)
-	var bh := style(Color(0.16, 0.15, 0.17, 0.95), GOLD, 1, 4, 14, 8)
-	var bp := style(Color(0.22, 0.18, 0.12, 0.95), GOLD, 2, 4, 14, 8)
-	var bd := style(Color(0.08, 0.08, 0.1, 0.6), Color(0.25, 0.23, 0.2), 1, 4, 14, 8)
+	var bn := frame("button", 14.0, 18.0, 9.0)
+	var bh := frame("button_hover", 14.0, 18.0, 9.0)
+	var bp := frame("button_pressed", 14.0, 18.0, 9.0)
+	var bd := frame("button_disabled", 14.0, 18.0, 9.0)
 	for cls in ["Button", "OptionButton", "CheckButton"]:
 		t.set_stylebox("normal", cls, bn); t.set_stylebox("hover", cls, bh); t.set_stylebox("pressed", cls, bp)
 		t.set_stylebox("focus", cls, style(Color(0, 0, 0, 0), SPECTRAL, 2, 4)); t.set_stylebox("disabled", cls, bd)
@@ -50,7 +51,7 @@ static func theme() -> Theme:
 	var sl := StyleBoxFlat.new(); sl.bg_color = Color(0.2, 0.18, 0.16); sl.content_margin_top = 3; sl.content_margin_bottom = 3; sl.set_corner_radius_all(3)
 	var sla := StyleBoxFlat.new(); sla.bg_color = GOLD_DIM; sla.content_margin_top = 3; sla.content_margin_bottom = 3; sla.set_corner_radius_all(3)
 	t.set_stylebox("slider", "HSlider", sl); t.set_stylebox("grabber_area", "HSlider", sla); t.set_stylebox("grabber_area_highlight", "HSlider", sla)
-	t.set_stylebox("panel", "TabContainer", style(INK_SOFT, GOLD_DIM, 1, 4))
+	t.set_stylebox("panel", "TabContainer", frame("panel", 62.0, 34.0, 30.0))
 	t.set_stylebox("tab_selected", "TabBar", style(Color(0.2, 0.17, 0.12), GOLD, 1, 3, 12, 6))
 	t.set_stylebox("tab_unselected", "TabBar", style(Color(0.08, 0.08, 0.1), Color(0.3, 0.27, 0.22), 1, 3, 12, 6))
 	t.set_stylebox("tab_hovered", "TabBar", style(Color(0.14, 0.13, 0.13), GOLD_DIM, 1, 3, 12, 6))
@@ -65,12 +66,24 @@ static func theme() -> Theme:
 	var sg := StyleBoxFlat.new(); sg.bg_color = GOLD_DIM; sg.set_corner_radius_all(4)
 	t.set_stylebox("scroll", "VScrollBar", sb); t.set_stylebox("grabber", "VScrollBar", sg); t.set_stylebox("grabber_highlight", "VScrollBar", sg); t.set_stylebox("grabber_pressed", "VScrollBar", sg)
 	t.set_constant("separation", "VBoxContainer", 8); t.set_constant("separation", "HBoxContainer", 10)
-	t.set_stylebox("panel", "PopupMenu", style(INK, GOLD_DIM, 1, 4, 6, 6))
+	t.set_stylebox("panel", "PopupMenu", frame("card", 26.0, 14.0, 12.0))
 	t.set_color("font_color", "PopupMenu", TEXT); t.set_color("font_hover_color", "PopupMenu", GOLD)
 	t.set_stylebox("hover", "PopupMenu", style(Color(0.2, 0.17, 0.12), GOLD_DIM, 0, 2))
 	t.set_font_size("font_size", "PopupMenu", 20)
 	_theme = t
 	return t
+
+## A 9-slice frame from assets/ui/frames (drawn by tools/textures/ui_frames.py): `tm` is how much of
+## each edge keeps its ornament, `cx`/`cy` the padding around the content.
+static func frame(name: String, tm: float, cx := 24.0, cy := 18.0, tm_right := -1.0) -> StyleBox:
+	var path := "res://assets/ui/frames/%s.png" % name
+	if not ResourceLoader.exists(path): return style(INK, GOLD_DIM, 1, 6, int(cx), int(cy))
+	var s := StyleBoxTexture.new()
+	s.texture = load(path)
+	s.texture_margin_left = tm; s.texture_margin_top = tm; s.texture_margin_bottom = tm
+	s.texture_margin_right = tm if tm_right < 0.0 else tm_right
+	s.content_margin_left = cx; s.content_margin_right = cx; s.content_margin_top = cy; s.content_margin_bottom = cy
+	return s
 
 static func style(bg: Color, border: Color, bw := 1, radius := 4, mx := 18, my := 14) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()

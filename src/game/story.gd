@@ -241,6 +241,7 @@ func intro() -> void:
 	player.unlock()
 	Game.set_flag("intro_done")
 	Events.toast.emit("Walk with %s. Look around with the mouse or right stick. Inspect things with %s." % ["WASD" if Controls.last_device == "kbm" else "the left stick", Controls.label("interact")], "hint")
+	Audio.narrate("Walk with the movement keys or the left stick, and look around with the mouse or the right stick. Press interact to inspect things.")
 
 func _enter_house() -> void:
 	player.lock()
@@ -338,6 +339,7 @@ func _take_lantern() -> void:
 	await say([["avery", "Still warm. The wick's been trimmed. Somebody wanted me to have this.", {"expr": "curious"}],
 		["avery", "...The flame's leaning. There's no draught, and it's leaning west.", {"expr": "surprised"}]])
 	Events.toast.emit("The Gloam Lantern. Hold %s to raise it and see what's hidden. Its flame leans toward anything uncanny." % Controls.label("use_tool"), "hint")
+	Audio.narrate("The Gloam Lantern. Hold the use button to raise it and see what's hidden. Its flame leans toward anything uncanny.")
 	objective("ch1_corridor")
 
 func _sign_register() -> void:
@@ -585,6 +587,7 @@ func _resolve_porter() -> void:
 	Game.set_flag("has_watch")
 	Game.unlock("coat_check")
 	Events.toast.emit("The Midnight Watch. Select it with %s and use it at clocks that remember." % Controls.label("tool_watch"), "hint")
+	Audio.narrate("The Midnight Watch. Switch to it from your tools, and use it at clocks that remember.")
 	player.set_tool("watch")
 	# the Porter fades and reappears at the desk
 	var tw := create_tween()
@@ -661,6 +664,7 @@ func _king_echo(replay := false) -> void:
 			["avery", "And the clock struck. One chime. One lamp lit. Eleven to go.", {"expr": "surprised"}],
 			["avery", "Right. Notebook. Two facts about time, side by side.", {"expr": "determined", "anim": "inspect"}]])
 		Events.toast.emit("Open the Field Journal (%s) and link two clues to make a deduction." % Controls.label("journal"), "hint")
+		Audio.narrate("Open the Field Journal, and link two clues to make a deduction.")
 		objective("ch1_deduce")
 	player.unlock()
 

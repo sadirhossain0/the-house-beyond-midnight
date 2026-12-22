@@ -331,6 +331,7 @@ func _start_encounter() -> void:
 	host.visible = false
 	phase = 1; _hits = 0; _mirror_i = -1; _mirror_t = 1.5
 	Events.toast.emit("He's hiding in the mirrors. When one frosts over, flare it with %s." % Controls.label("flare"), "hint")
+	Audio.narrate("He's hiding in the mirrors. When one frosts over, flare the lantern at it.")
 	player.flared.connect(_on_flare)
 	player.unlock()
 	screen.autosave("encounter")
@@ -400,6 +401,7 @@ func _stun(at: Vector3) -> void:
 	Audio.react("host", "hurt")
 	var lines := ["Ow! Rude!", "My eyes! My monocle!", "That was entirely uncalled for!"]
 	Events.toast.emit("\"%s\"" % lines[mini(_hits - 1, 2)], "info")
+	Audio.line("host", lines[mini(_hits - 1, 2)])
 	Audio.set_stems([1.0, 1.0 if _hits >= 1 else 0.0, 1.0 if _hits >= 2 else 0.0])
 	await get_tree().create_timer(1.8).timeout
 	host.set_flash(0.0)
@@ -521,6 +523,7 @@ func _to_phase3() -> void:
 		["host", "I do not remember how it ends. I never got that far. Would you... would you count it for me?", {"expr": "worried", "anim": "bow"}],
 		["avery", "One, two, three. I'll take the one.", {"expr": "determined"}]], {"frame": true})
 	Events.toast.emit("Press %s on every ONE. Listen for the low note." % Controls.label("interact"), "hint")
+	Audio.narrate("Press the interact button on every one. Listen for the low note.")
 	_beat_ui = BeatRing.new(); _beat_ui.ch = self
 	screen.hud.add_child(_beat_ui)
 	_dance = {"bar": 0, "good": 0, "miss": 0, "last_bar": -1, "hit_bar": -1, "t0": 0.0}
@@ -569,6 +572,7 @@ func _phase_dance(_dt: float) -> void:
 	if _dance.miss >= 3:
 		_dance.miss = 0; _dance.good = 0
 		Events.toast.emit("\"From the top, if you'd be so kind. One, two, three...\"", "info")
+		Audio.line("host", "From the top, if you'd be so kind. One, two, three...")
 	if _dance.good >= 8:
 		phase = 0
 		_end_encounter()
@@ -660,6 +664,7 @@ func _free_mara() -> void:
 	if not Save.profile.unlocked_characters.has("mara"): Save.profile.unlocked_characters.append("mara")
 	Game.unlock_costume("mara", "gown")
 	Events.toast.emit("Mara Bell joins you. Switch character at the hall wardrobe.", "collect")
+	Audio.narrate("Mara Bell joins you. Switch character at the hall wardrobe.")
 	var tw := create_tween(); tw.tween_property(mara, "modulate", Color(1, 1, 1, 1), 0.1)
 	player.unlock()
 	story.objective("ch2_return")

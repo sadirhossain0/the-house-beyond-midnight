@@ -22,6 +22,9 @@ var _sub_full := ""
 var _sub_chars := 0.0
 var _sub_speed := 45.0
 var draw_layer: Control
+var objective_panel: PanelContainer
+var name_plate: PanelContainer
+var crest: TextureRect
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -36,14 +39,19 @@ func _ready() -> void:
 	objective_label = UIKit.label("", 23, UIKit.PAPER, "italic")
 	objective_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8)); objective_label.add_theme_constant_override("shadow_offset_y", 2)
 	objective_box.add_child(chapter_label); objective_box.add_child(objective_label)
-	add_child(objective_box)
+	# the objective sits on a dark ribbon that fades out to the right, over a gilt rule
+	objective_panel = PanelContainer.new()
+	objective_panel.add_theme_stylebox_override("panel", UIKit.frame("ribbon", 30.0, 30.0, 14.0, 140.0))
+	objective_panel.mouse_filter = MOUSE_FILTER_IGNORE
+	objective_panel.add_child(objective_box)
+	add_child(objective_panel)
 	# tool (top right, below candles)
 	tool_label = UIKit.label("", 17, UIKit.MUTED, "caps"); tool_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tool_label.set_anchors_preset(PRESET_TOP_RIGHT); tool_label.position = Vector2(-360, 84); tool_label.custom_minimum_size.x = 312
 	add_child(tool_label)
 	# prompt (bottom centre)
 	prompt_box = PanelContainer.new()
-	prompt_box.add_theme_stylebox_override("panel", UIKit.style(Color(0.03, 0.03, 0.05, 0.72), UIKit.GOLD_DIM, 1, 18, 20, 8))
+	prompt_box.add_theme_stylebox_override("panel", UIKit.frame("pill", 28.0, 34.0, 13.0))
 	prompt_label = UIKit.label("", 22, UIKit.PAPER)
 	prompt_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	prompt_box.add_child(prompt_label)
@@ -51,17 +59,27 @@ func _ready() -> void:
 	add_child(prompt_box)
 	# subtitles / dialogue
 	sub_box = PanelContainer.new()
-	sub_box.add_theme_stylebox_override("panel", UIKit.style(Color(0.02, 0.02, 0.04, 0.7), Color(0, 0, 0, 0), 0, 8, 26, 14))
+	sub_box.add_theme_stylebox_override("panel", UIKit.frame("panel", 62.0, 40.0, 28.0))
 	var sv := VBoxContainer.new()
 	sub_name = UIKit.label("", 19, UIKit.GOLD, "caps")
 	sub_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	# the speaker's name on an engraved brass plate
+	name_plate = PanelContainer.new()
+	name_plate.add_theme_stylebox_override("panel", UIKit.frame("plate", 20.0, 26.0, 6.0))
+	name_plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	name_plate.add_child(sub_name)
 	sub_text = UIKit.rich("", 25)
 	sub_text.custom_minimum_size.x = 900
 	choice_box = VBoxContainer.new()
-	sv.add_child(sub_name); sv.add_child(sub_text); sv.add_child(choice_box)
+	sv.add_child(name_plate); sv.add_child(sub_text); sv.add_child(choice_box)
 	sub_box.add_child(sv)
 	sub_box.visible = false
 	add_child(sub_box)
+	# a small clock stopped at 11:59 rides on the dialogue box's top edge
+	crest = TextureRect.new()
+	if ResourceLoader.exists("res://assets/ui/frames/crest.png"): crest.texture = load("res://assets/ui/frames/crest.png")
+	crest.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(crest)
 	# toasts (right)
 	toasts = VBoxContainer.new(); toasts.set_anchors_preset(PRESET_CENTER_RIGHT); toasts.position = Vector2(-470, -40)
 	toasts.custom_minimum_size.x = 430; toasts.alignment = BoxContainer.ALIGNMENT_END
@@ -75,16 +93,23 @@ func _ready() -> void:
 
 func toast(text: String, kind := "info") -> void:
 	if text == "": return
+	# the narrator reads objectives, tips and notes aloud when a recording exists for them
+	if kind in ["objective", "hint", "info", "clue"]: Audio.narrate(text.get_slice("\n", 0))
 	var p := PanelContainer.new()
 	var accent: Color = {"achievement": UIKit.GOLD, "clue": UIKit.SPECTRAL, "collect": Color(0.95, 0.8, 0.5), "objective": UIKit.PAPER, "hint": Color(0.75, 0.85, 1.0), "cheat": Color(1, 0.6, 0.85)}.get(kind, UIKit.MUTED)
-	p.add_theme_stylebox_override("panel", UIKit.style(Color(0.03, 0.03, 0.05, 0.85), accent * Color(1, 1, 1, 0.7), 1, 5, 16, 10))
+	p.add_theme_stylebox_override("panel", UIKit.frame("card", 26.0, 22.0, 16.0))
 	var head := {"achievement": "ACHIEVEMENT", "clue": "NEW CLUE", "collect": "COLLECTED", "objective": "OBJECTIVE", "hint": "FIELD GUIDE", "cheat": "PARANORMAL EXTRAS"}.get(kind, "")
-	var v := VBoxContainer.new()
+	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 14)
+	# a bar in the toast's colour down its left side, so the kind reads at a glance
+	var bar := ColorRect.new(); bar.color = accent * Color(1, 1, 1, 0.85); bar.custom_minimum_size = Vector2(3, 0)
+	row.add_child(bar)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 4)
 	if head != "": v.add_child(UIKit.label(head, 14, accent, "caps"))
 	var l := UIKit.label(text.replace("Achievement: ", "").replace("Clue: ", "").replace("Found: ", ""), 19, UIKit.TEXT)
-	l.custom_minimum_size.x = 390
+	l.custom_minimum_size.x = 370
 	v.add_child(l)
-	p.add_child(v)
+	row.add_child(v)
+	p.add_child(row)
 	p.modulate.a = 0.0
 	toasts.add_child(p)
 	if kind == "achievement": Audio.ui("achievement")
@@ -103,6 +128,7 @@ func toast(text: String, kind := "info") -> void:
 func show_line(speaker: String, text: String, color := UIKit.GOLD) -> void:
 	sub_box.visible = Settings.data.audio.subtitles or speaker == ""
 	sub_name.visible = Settings.data.audio.speaker_labels and speaker != ""
+	name_plate.visible = sub_name.visible
 	sub_name.text = speaker.to_upper()
 	sub_name.add_theme_color_override("font_color", color)
 	_sub_full = text
@@ -111,8 +137,9 @@ func show_line(speaker: String, text: String, color := UIKit.GOLD) -> void:
 	sub_text.visible_characters = 0
 	var sz: int = {"small": 21, "medium": 25, "large": 31, "xl": 38}.get(Settings.data.audio.subtitle_size, 25)
 	for k in ["normal_font_size", "italics_font_size", "bold_font_size"]: sub_text.add_theme_font_size_override(k, int(sz * UIKit.text_scale()))
-	var st := sub_box.get_theme_stylebox("panel") as StyleBoxFlat
-	st.bg_color.a = Settings.data.audio.subtitle_bg
+	var st := sub_box.get_theme_stylebox("panel")
+	if st is StyleBoxTexture: (st as StyleBoxTexture).modulate_color.a = 0.35 + 0.65 * float(Settings.data.audio.subtitle_bg)
+	elif st is StyleBoxFlat: (st as StyleBoxFlat).bg_color.a = Settings.data.audio.subtitle_bg
 
 func line_done() -> bool:
 	return sub_text.visible_characters < 0 or sub_text.visible_characters >= sub_text.get_total_character_count()
@@ -146,7 +173,11 @@ func _process(dt: float) -> void:
 		if sub_text.visible_characters >= sub_text.get_total_character_count(): sub_text.visible_characters = -1
 	sub_box.size = Vector2.ZERO
 	sub_box.position = Vector2((vp.x - sub_box.size.x) * 0.5, vp.y - sub_box.size.y - 70 - m.y)
-	objective_box.position = Vector2(48, 36) + m
+	objective_panel.position = Vector2(24, 22) + m
+	crest.visible = sub_box.visible and crest.texture != null
+	if crest.visible:
+		crest.size = crest.texture.get_size()
+		crest.position = sub_box.position + Vector2((sub_box.size.x - crest.size.x) * 0.5, -crest.size.y * 0.5 + 6)
 	tool_label.position = Vector2(vp.x - 360 - m.x, 86 + m.y)
 	toasts.position = Vector2(vp.x - 470 - m.x, vp.y * 0.38)
 	var in_play := player != null and is_instance_valid(player)
@@ -157,7 +188,7 @@ func _process(dt: float) -> void:
 	var ch: int = int(Save.profile.get("chapter", 0))
 	chapter_label.text = ["Prologue", "Chapter One · The Stopped Clocks", "Chapter Two · The Last Waltz"][clampi(ch, 0, 2)]
 	var show_obj: bool = hs.objective and (_obj_show > 0.0 or (in_play and Input.is_action_pressed("hint")) or (in_play and player.velocity.length() < 0.1 and player.state == "free" and Game.time_since_progress > 40.0))
-	objective_box.modulate.a = move_toward(objective_box.modulate.a, 1.0 if show_obj and obj != "" else 0.0, dt * 1.5)
+	objective_panel.modulate.a = move_toward(objective_panel.modulate.a, 1.0 if show_obj and obj != "" else 0.0, dt * 1.5)
 	# prompt
 	var ptxt := ""
 	if in_play and hs.prompts and player.prompt != "": ptxt = "%s   %s" % [Controls.label("interact"), player.prompt]

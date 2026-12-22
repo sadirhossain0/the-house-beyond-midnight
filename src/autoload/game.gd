@@ -32,6 +32,7 @@ func _process(dt: float) -> void:
 	if Settings.data.assist.stuck_hints and not hint_offered and time_since_progress > 210.0:
 		hint_offered = true
 		Events.toast.emit("The Field Guide has a thought, if you want it. Press %s for a hint." % Controls.label("hint"), "hint")
+		Audio.narrate("The Field Guide has a thought, if you want it. Press the hint button.")
 
 func progressed() -> void:
 	time_since_progress = 0.0
@@ -77,6 +78,7 @@ func hint(tier: int) -> String:
 		seen[k] = tier
 		profile.stats.hints_used = int(profile.stats.hints_used) + 1
 	Events.hint_shown.emit(k, tier)
+	Audio.narrate(hs[tier])
 	return hs[tier]
 
 # ----------------------------------------------------------------------------- journal

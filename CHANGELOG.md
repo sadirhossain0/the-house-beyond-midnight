@@ -2,7 +2,30 @@
 
 ## Unreleased (Update 2, in progress)
 
-Released so far as 0.3.1.
+Released so far as 0.3.1 and 0.3.2.
+
+- **Spoken English, for everyone.** Every line of dialogue is now voiced:
+  - Each character has a voice of their own. Avery's is British and pitched between a woman's and a
+    man's; Mara is a warm British performer.
+  - The ghosts sound like they're in the house: the Night Porter old and slow with a cloakroom echo,
+    the Host theatrical in a ballroom's ring, and Pip small and young.
+  - A narrator reads the scene-setting lines, your objectives, the Field Guide's hints and the
+    how-to tips, and waits for anyone talking to finish first.
+  - The voices are generated offline with Kokoro, an open text-to-speech model, and every line is a
+    file in the game, so nothing needs an internet connection.
+  - Mouths follow the recorded audio: they open with the sound, round for "oh", widen for "ee".
+  - Settings → Audio has **Character voices** (Spoken English, or the original invented language)
+    and **Narrator reads instructions**.
+- **Gilt and lacquer frames.** Every panel, button, toast and box is redrawn in the house's own
+  style:
+  - Menus and the dialogue box: a double gilt rule with filigree corners and a small gem.
+  - The speaker's name: an engraved brass plate. A little clock stopped at 11:59 sits on the
+    dialogue box's top edge.
+  - Toasts: bracketed cards with a coloured bar for the kind (clue, hint, objective).
+  - The objective: a dark ribbon over a fading gilt rule. The interaction prompt: a lozenge with
+    gem ends.
+  - Documents: aged laid paper with deckled, darkened edges.
+  - Cinematic letterbox bars: a gilt rule along their inner edge.
 
 - **Lip sync.** Mouths now take the shape of the vowel being spoken (open for "ah", round for "oo",
   wide for "ee", closed between words), driven by the voice synthesiser's own syllable data.

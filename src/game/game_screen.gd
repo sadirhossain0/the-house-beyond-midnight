@@ -28,11 +28,28 @@ func _ready() -> void:
 	top = CanvasLayer.new(); top.layer = 20; add_child(top)
 	fader = ColorRect.new(); fader.color = Color(0, 0, 0, 1); fader.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); fader.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(fader)
+	# the gilt rule on a letterbox bar's inner edge: bright in the middle, fading at the ends
+	var gild := Gradient.new()
+	gild.set_color(0, Color(0.88, 0.72, 0.42, 0.0)); gild.set_color(1, Color(0.88, 0.72, 0.42, 0.0))
+	gild.add_point(0.5, Color(0.98, 0.86, 0.6, 1.0)); gild.add_point(0.2, Color(0.88, 0.72, 0.42, 0.7)); gild.add_point(0.8, Color(0.88, 0.72, 0.42, 0.7))
+	var gild_tex := GradientTexture1D.new(); gild_tex.gradient = gild
 	for i in 2:
 		var b := ColorRect.new(); b.color = Color.BLACK; b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.anchor_right = 1.0; b.anchor_top = 0.0 if i == 0 else 1.0; b.anchor_bottom = 0.0 if i == 0 else 1.0
 		b.offset_bottom = 0.0; b.offset_top = 0.0
 		top.add_child(b); bars.append(b)
+		var rule := TextureRect.new(); rule.texture = gild_tex; rule.stretch_mode = TextureRect.STRETCH_SCALE
+		rule.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rule.anchor_right = 1.0; rule.anchor_left = 0.0
+		rule.anchor_top = 1.0 if i == 0 else 0.0; rule.anchor_bottom = rule.anchor_top
+		rule.offset_top = -2.0 if i == 0 else 0.0; rule.offset_bottom = 0.0 if i == 0 else 2.0
+		rule.modulate.a = 0.0
+		b.add_child(rule)
+		if i == 0 and ResourceLoader.exists("res://assets/ui/frames/crest.png"):
+			var c := TextureRect.new(); c.texture = load("res://assets/ui/frames/crest.png"); c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			c.anchor_left = 0.5; c.anchor_right = 0.5; c.anchor_top = 1.0; c.anchor_bottom = 1.0
+			c.offset_left = -75; c.offset_right = 75; c.offset_top = -22; c.offset_bottom = 22
+			rule.add_child(c)
 	loading = LoadingScreen.new()
 	top.add_child(loading)
 
@@ -197,9 +214,7 @@ func show_document(id: String) -> void:
 	var dim := ColorRect.new(); dim.color = Color(0, 0, 0, 0.6); dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	doc_layer.add_child(dim)
 	var paper := PanelContainer.new()
-	var st := UIKit.style(Color(0.9, 0.85, 0.74), Color(0.55, 0.45, 0.3), 2, 2, 48, 40)
-	st.shadow_size = 22; st.shadow_color = Color(0, 0, 0, 0.6)
-	paper.add_theme_stylebox_override("panel", st)
+	paper.add_theme_stylebox_override("panel", UIKit.frame("paper", 60.0, 62.0, 54.0))
 	var v := VBoxContainer.new(); v.custom_minimum_size = Vector2(640, 0)
 	var t := UIKit.label(d.title, 30, Color(0.2, 0.13, 0.08), "head"); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
@@ -232,6 +247,8 @@ func letterbox(on: bool) -> void:
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(bars[0], "offset_bottom", h, 0.8).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(bars[1], "offset_top", -h, 0.8).set_trans(Tween.TRANS_SINE)
+	for b in bars:
+		if b.get_child_count() > 0: tw.tween_property(b.get_child(0), "modulate:a", 1.0 if on else 0.0, 0.5 if on else 0.3)
 	hud.visible = not on
 
 func chapter_card(kicker: String, title: String) -> void:

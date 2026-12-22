@@ -47,6 +47,14 @@ var _voice_char := ""
 var talking := false
 var current_viseme := ""      # vowel of the syllable being spoken right now ("" between words)
 var _syl_info := {}           # char_id -> [{c, v}] read from voice/<char>/syllables.json
+# Recorded voice-over (tools/audio/vo.py): assets/audio/vo/<voice>/<md5 of the line, 16 hex>.ogg.
+const VO_DIR := "res://assets/audio/vo/"
+var _vo_playing := false      # a recorded line is playing on _voice_a (lips follow the audio)
+var _spectrum: AudioEffectSpectrumAnalyzerInstance
+var _viseme_t := 0.0
+var _narr: AudioStreamPlayer  # the narrator, on its own player so it never cuts a character off
+var _narr_queue: Array = []
+var _narr_last := {}          # text -> time it was last read, so a repeated toast isn't re-read
 var world_root: Node3D
 var _rng := RandomNumberGenerator.new()
 
@@ -65,6 +73,13 @@ func _ready() -> void:
 		_amb_target[a] = 0.0
 	_voice_a = AudioStreamPlayer.new(); _voice_a.bus = &"Voice"; add_child(_voice_a)
 	_voice_b = AudioStreamPlayer.new(); _voice_b.bus = &"Voice"; add_child(_voice_b)
+	_narr = AudioStreamPlayer.new(); _narr.bus = &"Voice"; add_child(_narr)
+	# a spectrum analyser on the voice bus lets mouths follow recorded lines
+	var vb := AudioServer.get_bus_index("Voice")
+	if vb >= 0:
+		var an := AudioEffectSpectrumAnalyzer.new(); an.buffer_length = 0.1; an.fft_size = AudioEffectSpectrumAnalyzer.FFT_SIZE_1024
+		AudioServer.add_bus_effect(vb, an)
+		_spectrum = AudioServer.get_bus_effect_instance(vb, AudioServer.get_bus_effect_count(vb) - 1) as AudioEffectSpectrumAnalyzerInstance
 	apply_volumes()
 	Events.settings_changed.connect(func(p, _v): if String(p).begins_with("audio"): apply_volumes())
 
@@ -251,12 +266,15 @@ func react(char_id: String, kind: String) -> void:
 ## The same line always produces the same sounds (syllables are picked from the letters).
 func speak(char_id: String, text: String, line_id := "") -> float:
 	# a recorded performance always wins if one is present for this line
-	if line_id != "":
-		var vo: AudioStream = _load("res://assets/audio/vo/%s.ogg" % line_id)
-		if vo:
-			_voice_a.stream = vo; _voice_a.pitch_scale = 1.0; _voice_a.play(); talking = true
-			_voice_queue.clear(); _voice_timer = vo.get_length()
-			return vo.get_length()
+	var vo: AudioStream = _load("res://assets/audio/vo/%s.ogg" % line_id) if line_id != "" else voice_over(char_id, text)
+	if _narr.playing:   # the story comes first: the narrator stops, and reads again afterwards
+		_narr_queue.push_front(_narr.stream); _narr.stop()
+	if vo:
+		_voice_b.stop(); _voice_queue.clear()
+		_voice_a.stream = vo; _voice_a.pitch_scale = 1.0; _voice_a.play()
+		talking = true; _vo_playing = true; _voice_timer = vo.get_length()
+		return vo.get_length()
+	_vo_playing = false
 	var bank := _bank(char_id)
 	_voice_queue.clear()
 	_voice_char = char_id
@@ -293,10 +311,62 @@ func speak(char_id: String, text: String, line_id := "") -> float:
 	return total
 
 func stop_voice() -> void:
-	_voice_queue.clear(); _voice_a.stop(); _voice_b.stop(); talking = false; current_viseme = ""
+	_voice_queue.clear(); _voice_a.stop(); _voice_b.stop(); talking = false; current_viseme = ""; _vo_playing = false
+
+## The recorded line for `voice` saying exactly `text`, or null (then the invented language is used).
+func voice_over(voice: String, text: String) -> AudioStream:
+	if Settings.data.audio.get("spoken", "english") != "english": return null
+	var path := VO_DIR + "%s/%s.ogg" % [voice, text.md5_text().left(16)]
+	return _load(path)
+
+## Have the narrator read `text` aloud (objectives, hints, how-to tips) if it has been recorded.
+## Waits for anyone speaking to finish; skips text it read in the last few seconds.
+func narrate(text: String) -> void:
+	if not Settings.data.audio.get("narrator", true): return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_narr_last.get(text, -100.0)) < 6.0: return
+	var vo := voice_over("narrator", text)
+	if vo == null: return
+	_narr_last[text] = now
+	if _narr_queue.size() >= 2: _narr_queue.pop_front()
+	_narr_queue.append(vo)
+
+## A one-off recorded line outside a conversation (a ghost's yelp, a shout across a room).
+func line(voice: String, text: String) -> void:
+	var vo := voice_over(voice, text)
+	if vo == null:
+		react(voice, "surprised"); return
+	var p := AudioStreamPlayer.new(); p.stream = vo; p.bus = &"Voice"; add_child(p)
+	p.finished.connect(p.queue_free); p.play()
+
+func _update_narrator() -> void:
+	if _narr.playing or _narr_queue.is_empty() or talking: return
+	_narr.stream = _narr_queue.pop_front()
+	_narr.play()
+
+## Mouth shape from what the voice bus sounds like right now: closed in silence, round when the
+## sound sits low ("oh", "oo"), wide when it's bright ("ee"), open otherwise.
+func _viseme_from_spectrum() -> String:
+	if _spectrum == null: return "a"
+	var lo := _spectrum.get_magnitude_for_frequency_range(250.0, 900.0).length()
+	var mid := _spectrum.get_magnitude_for_frequency_range(900.0, 1800.0).length()
+	var hi := _spectrum.get_magnitude_for_frequency_range(1800.0, 3600.0).length()
+	if lo + mid + hi < 0.012: return ""
+	if hi > lo * 0.8: return "e"
+	if lo > mid * 2.2: return "o"
+	return "a"
 
 func _update_voice(dt: float) -> void:
+	_update_narrator()
 	if not talking: return
+	if _vo_playing:
+		_viseme_t -= dt
+		if _viseme_t <= 0.0:
+			_viseme_t = 0.06
+			current_viseme = _viseme_from_spectrum()
+		if not _voice_a.playing:
+			talking = false; _vo_playing = false; current_viseme = ""
+		return
 	_voice_timer -= dt
 	if _voice_timer > 0.0: return
 	if _voice_queue.is_empty():

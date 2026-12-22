@@ -66,6 +66,7 @@ func say(lines: Array, opts := {}) -> void:
 		var vid: String = who if Audio.VOICES.has(who) else ("avery" if who == "" else who)
 		var dur := 0.0
 		if who != "": dur = Audio.speak(Save.profile.get("character", "avery") if who == "avery" else vid, text, o.get("id", ""))
+		elif Audio.voice_over("narrator", text): dur = Audio.speak("narrator", text)
 		var shown := text if who != "" else "[i]%s[/i]" % text
 		hud.show_line(NAMES.get(who, who.capitalize()), shown, COLORS.get(who, UIKit.GOLD))
 		var read := maxf(dur + 0.6, 1.4 + text.length() * 0.042)
@@ -104,6 +105,7 @@ func choose(who: String, question: String, options: Array) -> int:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.show_line(NAMES.get(who, who), question, COLORS.get(who, UIKit.GOLD))
 	hud.finish_line()
+	if who == "avery": Audio.speak(Save.profile.get("character", "avery"), question)
 	_choice = -1
 	hud.show_choices(options, func(i): _choice = i)
 	while _choice < 0:
@@ -111,6 +113,7 @@ func choose(who: String, question: String, options: Array) -> int:
 		for i in mini(options.size(), 4):
 			if Input.is_key_pressed(KEY_1 + i): _choice = i
 	hud.hide_line()
+	Audio.stop_voice()
 	if not Settings.data.controls.get("touch_controls", "auto") == "on": Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if player: player.unlock("choice")
 	active = false

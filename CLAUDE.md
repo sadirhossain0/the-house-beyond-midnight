@@ -25,7 +25,10 @@ Windows, macOS, Linux, Android. Console (Switch Lite, PS4) = profiles and notes 
   their own silhouette, head shape and story props. Original designs only: never imitate Nintendo
   characters (no Luigi/Mario/Wario/Waluigi lookalikes: watch purple+yellow+moustache combos).
 - A vibrant world: saturated per-room colour, warm lamplight against cool moonlight.
-- Voices must not sound AI-made (they're a formant synth speaking an invented language).
+- Voices: the user chose spoken English for every line and instruction (December 2026), generated
+  offline with Kokoro by `tools/audio/vo.py`; the formant-synth invented language stays as a
+  setting and as the fallback for lines built at runtime. Cast voices to the bios (Avery is
+  they/them: keep their voice between registers) and keep the ghosts' room treatment.
 - Big downloads are fine; quality over size.
 - Next update priority (user's words): "improve models, environments and everything that we can".
   That's `docs/ROADMAP.md` section 2.0, then animation and sound.
@@ -62,6 +65,8 @@ xvfb-run -a godot --path . --rendering-driver vulkan --resolution 960x540 res://
 ... res://src/dev/char_test.tscn -- --set=a
 python3 tools/blender/characters.py [--only a,b] [--preview]
 python3 tools/audio/compose.py | sfx.py | voices.py
+python3 tools/audio/vo.py [--list] [--only avery,host]   # voice-over; re-run after editing any line
+python3 tools/textures/ui_frames.py                      # gilt UI frames -> assets/ui/frames
 tools/export_all.sh
 ```
 
@@ -90,6 +95,10 @@ tools/export_all.sh
   `physics_interpolation_mode = OFF`, or the renderer draws its physics-tick pose instead.
   (This hid every cinematic camera until 0.3.2.) Reading a transform right after
   `await process_frame` gives the pre-`_process` value, so don't debug cameras that way.
+- Voice-over files are keyed by the md5 of the line's displayed text
+  (`assets/audio/vo/<voice>/<md5[:16]>.ogg`): change a line and re-run `vo.py`, or it falls back to
+  the invented language. Toasts that splice in a control name get a spoken twin via
+  `Audio.narrate("device-neutral text")`; a ghost's one-off line uses `Audio.line(voice, text)`.
 - Characters render on visual layer 2 (`Character.VISUAL_LAYER`); world decals use cull mask 1.
 - `beauty.tscn -- --arch=1` renders joinery close-ups with a fill lamp (avatar hidden).
 

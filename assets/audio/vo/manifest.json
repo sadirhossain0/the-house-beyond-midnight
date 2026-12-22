@@ -1,0 +1,18 @@
+{
+ "king/21f6db0b1ee64cd3": {
+  "sig": "[\"One more minute. That's all. Just one more minute.\", \"\", {\"blend\": [[\"bm_daniel\", 1.0]], \"fx\": \"far\", \"lang\": \"en-gb\", \"pitch\": 0.9, \"speed\": 0.86}]",
+  "text": "One more minute. That's all. Just one more minute."
+ },
+ "pip/16c5a149ea7a6cac": {
+  "sig": "[\"Oh! You can see me? Nobody sees me. I'm very good at hiding.\", \"scared\", {\"blend\": [[\"bf_alice\", 0.7], [\"bf_lily\", 0.3]], \"fx\": \"ghost_small\", \"lang\": \"en-gb\", \"pitch\": 1.18, \"speed\": 1.0}]",
+  "text": "Oh! You can see me? Nobody sees me. I'm very good at hiding."
+ },
+ "pip/597d25887f26b10f": {
+  "sig": "[\"Put your light down, please. It makes my buttons itch.\", \"sad\", {\"blend\": [[\"bf_alice\", 0.7], [\"bf_lily\", 0.3]], \"fx\": \"ghost_small\", \"lang\": \"en-gb\", \"pitch\": 1.18, \"speed\": 1.0}]",
+  "text": "Put your light down, please. It makes my buttons itch."
+ },
+ "pip/ffbee25e88c1265f": {
+  "sig": "[\"Don't tell Mister Porter I'm up. He's ever so sad. Somebody never came for their coat. Hook seven. He keeps going back to it.\", \"worried\", {\"blend\": [[\"bf_alice\", 0.7], [\"bf_lily\", 0.3]], \"fx\": \"ghost_small\", \"lang\": \"en-gb\", \"pitch\": 1.18, \"speed\": 1.0}]",
+  "text": "Don't tell Mr Porter I'm up. He's ever so sad. Somebody never came for their coat. Hook seven. He keeps going back to it."
+ }
+}

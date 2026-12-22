@@ -85,6 +85,7 @@ func _defaults() -> Dictionary:
 	return {
 		"graphics": g,
 		"audio": {"master": 0.85, "music": 0.7, "sfx": 0.85, "voice": 0.9, "ambience": 0.75, "ui": 0.7, "mono": false,
+			"spoken": "english", "narrator": true,
 			"subtitles": true, "subtitle_size": "medium", "speaker_labels": true, "subtitle_bg": 0.6, "visual_cues": false},
 		"controls": {"mouse_sens": 1.0, "invert_y": false, "invert_x": false, "lantern_mode": "hold", "focus_mode": "hold",
 			"auto_camera": true, "pad_sens": 1.0, "vibration": true, "glyphs": "auto", "nintendo_layout": false, "deadzone": 0.15,
@@ -298,6 +299,9 @@ func schema() -> Dictionary:
 			{"path": "audio.ambience", "label": "Ambience (rain, wind, clocks)", "type": "range", "min": 0, "max": 1, "step": 0.05, "fmt": "pct"},
 			{"path": "audio.ui", "label": "Menu sounds", "type": "range", "min": 0, "max": 1, "step": 0.05, "fmt": "pct"},
 			{"path": "audio.mono", "label": "Mono audio", "type": "toggle"},
+			{"path": "audio.spoken", "label": "Character voices", "type": "select", "options": [["english", "Spoken English"], ["invented", "Invented language"]],
+				"desc": "Spoken English gives every line a voice. Invented language has the cast babble in sounds of their own, with the words in the subtitles."},
+			{"path": "audio.narrator", "label": "Narrator reads instructions", "type": "toggle", "desc": "A narrator reads objectives, hints and how-to tips aloud."},
 			{"group": "Subtitles & cues"},
 			{"path": "audio.subtitles", "label": "Subtitles", "type": "toggle"},
 			{"path": "audio.subtitle_size", "label": "Subtitle size", "type": "select", "options": [["small", "Small"], ["medium", "Medium"], ["large", "Large"], ["xl", "Extra large"]]},
