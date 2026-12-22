@@ -14,8 +14,24 @@ func _ready() -> void:
 	await _frames(60); _shot(out, "loading")
 	l.queue_free()
 	var m := GameMenu.new(); m.title_mode = true; layer.add_child(m)
-	for p in ["settings_Graphics", "settings_Assistance", "saves", "extras", "help"]:
+	for p in ["settings_Graphics", "settings_Audio", "settings_Assistance", "saves", "extras", "help"]:
 		m.open(p); await _frames(20); _shot(out, p)
+	m.queue_free()
+	# the in-game HUD over a screenshot of the hall: dialogue, toasts, objective
+	var bg := TextureRect.new(); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var img := Image.load_from_file(ProjectSettings.globalize_path("res://docs/media/hall.jpg"))
+	if img: bg.texture = ImageTexture.create_from_image(img)
+	layer.add_child(bg)
+	var hud := HUD.new(); layer.add_child(hud)
+	await _frames(5)
+	Events.objective_changed.emit("ch1_porter")
+	hud.toast("Observation added to the Field Journal: the Night Porter keeps returning to hook 7.", "clue")
+	hud.toast("The Field Guide has a thought, if you want it. Press H for a hint.", "hint")
+	hud.toast("Achievement: Coat Check\nSettle the Night Porter.", "achievement")
+	hud.show_line("The Night Porter", "Oh. Oh, that's... that's every hook. Every single one. Sixty years I've been waiting to say it.", Color(0.65, 0.9, 1.0))
+	hud.finish_line()
+	await _frames(40); _shot(out, "hud")
 	get_tree().quit()
 func _frames(n: int) -> void:
 	for i in n: await get_tree().process_frame
