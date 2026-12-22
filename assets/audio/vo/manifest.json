@@ -1,7 +1,1071 @@
 {
+ "avery/01b239f12d2ab7f4": {
+  "sig": "[\"That's... fine. Doors do that. Old houses, draughts.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's... fine. Doors do that. Old houses, draughts."
+ },
+ "avery/0404bf89cac1a6e5": {
+  "sig": "[\"... and that's music. A waltz, from the ballroom. At least, most of one.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...and that's music. A waltz, from the ballroom. At least, most of one."
+ },
+ "avery/04ec6f95277ea135": {
+  "sig": "[\"Five more minutes. Well. One more minute.\", \"sleepy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Five more minutes. Well. One more minute."
+ },
+ "avery/0a7fbad23c481034": {
+  "sig": "[\"All three in place. The notes are right... but the timing still isn't written anywhere.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "All three in place. The notes are right... but the timing still isn't written anywhere."
+ },
+ "avery/0d85fc615888bc27": {
+  "sig": "[\"Chained. Not with iron, either. Those links are made of something that glows.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Chained. Not with iron, either. Those links are made of something that glows."
+ },
+ "avery/1039fd7bf2973e46": {
+  "sig": "[\"Right. Ashcum House, condition survey, attend at eleven fifty-nine exactly.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Right. Ashcombe House, condition survey, attend at eleven fifty-nine exactly."
+ },
+ "avery/14e294a42b3fbdae": {
+  "sig": "[\"A king in a white mask, walking to the ballroom one minute before midnight.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A king in a white mask, walking to the ballroom one minute before midnight."
+ },
+ "avery/192b116bf82472f1": {
+  "sig": "[\"And this one too. One minute to twelve, all over the house.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And this one too. One minute to twelve, all over the house."
+ },
+ "avery/19c0aa9ad53f1df0": {
+  "sig": "[\"Three sheets. The notes are right on all of them. But which stand does each belong on?\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Three sheets. The notes are right on all of them. But which stand does each belong on?"
+ },
+ "avery/1ebebe606e57f955": {
+  "sig": "[\"You're waiting for the waltz to end.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're waiting for the waltz to end."
+ },
+ "avery/1f3933b37884a05e": {
+  "sig": "[\"Oh, that's good. Almond, and something like snow. I'm eating cake from eighteen ninety-one.\", \"delighted\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Oh, that's good. Almond, and something like snow. I'm eating cake from 1891."
+ },
+ "avery/2002380836115581": {
+  "sig": "[\"The sort of client who pays double. Torch, notebook, tape measure. Let's be quick.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The sort of client who pays double. Torch, notebook, tape measure. Let's be quick."
+ },
+ "avery/215cb23fe42a89c1": {
+  "sig": "[\"The watch is ticking in my pocket. The clock isn't. One of them is wrong.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The watch is ticking in my pocket. The clock isn't. One of them is wrong."
+ },
+ "avery/22470aa59f64ba85": {
+  "sig": "[\"One more minute.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One more minute."
+ },
+ "avery/224fc76d6b6c3fea": {
+  "sig": "[\"Which sheet goes on the cello stand?\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the cello stand?"
+ },
+ "avery/24d0056a43c285ab": {
+  "sig": "[\"Then we'd better get counting.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Then we'd better get counting."
+ },
+ "avery/25688a7564e45af0": {
+  "sig": "[\"Eleven fifty-nine again. Somebody in this house really hates midnight.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Eleven fifty-nine again. Somebody in this house really hates midnight."
+ },
+ "avery/29380631ff3a5c74": {
+  "sig": "[\"The flute part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The flute part, in its place. You can almost hear it."
+ },
+ "avery/2c8ada4669ffc912": {
+  "sig": "[\"She's not a ghost. She's... paused. Mid-note.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "She's not a ghost. She's... paused. Mid-note."
+ },
+ "avery/32389625089228ee": {
+  "sig": "[\"The violin part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The violin part, in its place. You can almost hear it."
+ },
+ "avery/340dda3d7e25d26b": {
+  "sig": "[\"Cold in here. And the flame's pointing down the corridor like a dog that's seen a squirrel.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Cold in here. And the flame's pointing down the corridor like a dog that's seen a squirrel."
+ },
+ "avery/37bf7c07b880eab7": {
+  "sig": "[\"You're hovering behind a curtain about a foot too short for you.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're hovering behind a curtain about a foot too short for you."
+ },
+ "avery/382bad8c1442182e": {
+  "sig": "[\"It's wedged behind sixty years of fallen plaster. On the night itself, though...\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "It's wedged behind sixty years of fallen plaster. On the night itself, though..."
+ },
+ "avery/38739b9de0f5a6e4": {
+  "sig": "[\"Which sheet goes on the violin stand?\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the violin stand?"
+ },
+ "avery/3bbf9482add8646a": {
+  "sig": "[\"He hums before he moves. And he can't take his eyes off the band.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "He hums before he moves. And he can't take his eyes off the band."
+ },
+ "avery/3fc4f829ef61a300": {
+  "sig": "[\"How long do you think you've been standing here?\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "How long do you think you've been standing here?"
+ },
+ "avery/4075919c8794b9d2": {
+  "sig": "[\"A carved violin on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved violin on the stand. The page that should be here is missing."
+ },
+ "avery/47e88e826a24b8d3": {
+  "sig": "[\"The Porter's back at the desk. And this watch is ticking toward a minute that never comes.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Porter's back at the desk. And this watch is ticking toward a minute that never comes."
+ },
+ "avery/4d246de0f37c9a59": {
+  "sig": "[\"My reflection's a second late. I'll pretend I didn't see that.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "My reflection's a second late. I'll pretend I didn't see that."
+ },
+ "avery/507972fe6799d58b": {
+  "sig": "[\"It's a long story. It's mostly one minute long.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "It's a long story. It's mostly one minute long."
+ },
+ "avery/5208622231069ae6": {
+  "sig": "[\"... Hello? Hollins Trust. I'm expected.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...Hello? Hollins Trust. I'm expected."
+ },
+ "avery/56ceb8cd822a5b45": {
+  "sig": "[\"Someone's at the window. Someone with very good posture.\", \"worried\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Someone's at the window. Someone with very good posture."
+ },
+ "avery/5d437e8b537a423f": {
+  "sig": "[\"Which sheet goes on the flute stand?\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the flute stand?"
+ },
+ "avery/68a730141f76a059": {
+  "sig": "[\"Still hot. I'm not going to ask how.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Still hot. I'm not going to ask how."
+ },
+ "avery/7373f8d1a3267389": {
+  "sig": "[\"Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it.\", \"delighted\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it."
+ },
+ "avery/78e277842cdbc55f": {
+  "sig": "[\"Right. Notebook. Two facts about time, side by side.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Right. Notebook. Two facts about time, side by side."
+ },
+ "avery/7cbadfe5b14bdb42": {
+  "sig": "[\"Three stands. Violin, cello, flute. And all three are missing a page.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Three stands. Violin, cello, flute. And all three are missing a page."
+ },
+ "avery/80f0ebce24480fdd": {
+  "sig": "[\"The cello part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The cello part, in its place. You can almost hear it."
+ },
+ "avery/8d7030c4f7c274f4": {
+  "sig": "[\"Moth-eaten evening wear and a single dancing shoe. Somebody left in a hurry, or didn't leave.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Moth-eaten evening wear and a single dancing shoe. Somebody left in a hurry, or didn't leave."
+ },
+ "avery/9479e8425d4e57d8": {
+  "sig": "[\"And the clock struck. One chime. One lamp lit. Eleven to go.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And the clock struck. One chime. One lamp lit. Eleven to go."
+ },
+ "avery/9b0ecfd1a9ed1699": {
+  "sig": "[\"And there's a light by the stairs that I definitely didn't see from outside.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And there's a light by the stairs that I definitely didn't see from outside."
+ },
+ "avery/a5272479b9014b54": {
+  "sig": "[\"A raincoat. Bright yellow. Of course it's the one day I leave it in the boot.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A raincoat. Bright yellow. Of course it's the one day I leave it in the boot."
+ },
+ "avery/a64ae31dc055f69a": {
+  "sig": "[\"One, two, three. I'll take the one.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One, two, three. I'll take the one."
+ },
+ "avery/a7fb0fbbe05b1c2f": {
+  "sig": "[\"You're... see-through.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're... see-through."
+ },
+ "avery/ae40d165d8d6377c": {
+  "sig": "[\"A door that only exists in lantern-light. I'm writing that down. Then I'm going through it.\", \"delighted\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A door that only exists in lantern-light. I'm writing that down. Then I'm going through it."
+ },
+ "avery/b0e343b86868294d": {
+  "sig": "[\"Candles. Music. People. It's the party. It's still the party.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Candles. Music. People. It's the party. It's still the party."
+ },
+ "avery/ba72cce6c7e7be79": {
+  "sig": "[\"... The flame's leaning. There's no draught, and it's leaning west.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...The flame's leaning. There's no draught, and it's leaning west."
+ },
+ "avery/bd9ccb64df2a9f64": {
+  "sig": "[\"Still warm. The wick's been trimmed. Somebody wanted me to have this.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Still warm. The wick's been trimmed. Somebody wanted me to have this."
+ },
+ "avery/bfb63891ee778096": {
+  "sig": "[\"Mantel clock. Eleven fifty-nine. Stopped, and warm to the touch.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Mantel clock. Eleven fifty-nine. Stopped, and warm to the touch."
+ },
+ "avery/c0ce48b89f13880a": {
+  "sig": "[\"Who books a survey for one minute to midnight on New Year's Eve?\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Who books a survey for one minute to midnight on New Year's Eve?"
+ },
+ "avery/ceeb70d374e06620": {
+  "sig": "[\"A carved cello on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved cello on the stand. The page that should be here is missing."
+ },
+ "avery/cfc7c15f1acf43cf": {
+  "sig": "[\"That's it. That's the cello part.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the cello part."
+ },
+ "avery/d0b64bd10e1d8e7b": {
+  "sig": "[\"I was out for one minute. It was the best minute of my life.\", \"sleepy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "I was out for one minute. It was the best minute of my life."
+ },
+ "avery/d2bd43485303e6b3": {
+  "sig": "[\"Every clock in the place stopped at the same minute. That isn't a power cut. That's a decision.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Every clock in the place stopped at the same minute. That isn't a power cut. That's a decision."
+ },
+ "avery/d46f8171171f2132": {
+  "sig": "[\"One, two, three. One, two, three. One, two... and the fourth bar never gets its third beat.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One, two, three. One, two, three. One, two... and the fourth bar never gets its third beat."
+ },
+ "avery/daffc36d40342dfa": {
+  "sig": "[\"A carved flute on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved flute on the stand. The page that should be here is missing."
+ },
+ "avery/e378ed6c8f2ef1f9": {
+  "sig": "[\"Everyone signed in by eleven fifty-eight. Then every clock stopped at eleven fifty-nine. Whatever happened here, it happened in that minute.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Everyone signed in by 11:58. Then every clock stopped at 11:59. Whatever happened here, it happened in that minute."
+ },
+ "avery/e47ddd6535a61f95": {
+  "sig": "[\"Moved on the night it happened. So it's moved now, too. The house keeps what would have lasted.\", \"delighted\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Moved on the night it happened. So it's moved now, too. The house keeps what would have lasted."
+ },
+ "avery/e8b134b840e451b6": {
+  "sig": "[\"A pocket watch. Stopped at... no. It's moving. Barely.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A pocket watch. Stopped at... no. It's moving. Barely."
+ },
+ "avery/e8ec353603e9ceb4": {
+  "sig": "[\"And the waltz is wrong. It stumbles, every time, in the same place.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And the waltz is wrong. It stumbles, every time, in the same place."
+ },
+ "avery/ee206d51a439b8be": {
+  "sig": "[\"The watch is ticking faster. Come on. One more minute. Yours, this time.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The watch is ticking faster. Come on. One more minute. Yours, this time."
+ },
+ "avery/eecbf4c98af3ce57": {
+  "sig": "[\"That's it. That's the violin part.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the violin part."
+ },
+ "avery/efaa681556c0c9e3": {
+  "sig": "[\"Sold, and still nobody's moved in. Or out.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Sold, and still nobody's moved in. Or out."
+ },
+ "avery/f32f4388493ffb5a": {
+  "sig": "[\"... Sixty years later, it's mostly mould. Never mind. Seconds were always a mistake.\", \"sad\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...Sixty years later, it's mostly mould. Never mind. Seconds were always a mistake."
+ },
+ "avery/f4089552981e0fe8": {
+  "sig": "[\"That's it. That's the flute part.\", \"happy\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the flute part."
+ },
+ "avery/f474d8f4ff0c1e3d": {
+  "sig": "[\"The Grand Ballroom. Sixty years of dust, and one clock in the corner glowing green as a cat's eye.\", \"surprised\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Grand Ballroom. Sixty years of dust, and one clock in the corner glowing green as a cat's eye."
+ },
+ "avery/f82e708760dfa58c": {
+  "sig": "[\"Violin: the moon. Cello: the star. Flute: the sun.\", \"determined\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Violin: the moon. Cello: the star. Flute: the sun."
+ },
+ "avery/fadf6269a8dedfa3": {
+  "sig": "[\"Very tidy. Very ominous.\", \"smug\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Very tidy. Very ominous."
+ },
+ "avery/fb79b339676685a1": {
+  "sig": "[\"He keeps drifting back to the same hook. Number seven. The only empty one.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "He keeps drifting back to the same hook. Number seven. The only empty one."
+ },
+ "avery/fec757de66557a2c": {
+  "sig": "[\"The Grand Clock. Eleven fifty-nine. The pendulum's trembling, like it's trying very hard not to swing.\", \"curious\", {\"blend\": [[\"bf_emma\", 0.6], [\"bm_daniel\", 0.4]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Grand Clock. Eleven fifty-nine. The pendulum's trembling, like it's trying very hard not to swing."
+ },
+ "host/0d67aadf26d5e65e": {
+  "sig": "[\"Fine! Fine. But a host cannot dance without his guests seated. Chairs! On the stars! It is Tradition.\", \"angry\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Fine! FINE. But a host cannot dance without his guests seated. Chairs! On the stars! It is TRADITION."
+ },
+ "host/1a5d646b4bd6f97c": {
+  "sig": "[\"I remember now. That night, the master asked for one more minute. And the whole house gave it to him.\", \"sad\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "I remember now. That night, the master asked for one more minute. And the whole house gave it to him."
+ },
+ "host/1f04615dab93e760": {
+  "sig": "[\"The band lost its pages. Lost them, or someone took them. Find them, and I shall be in your debt for at least another sixty years.\", \"smug\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "The band lost its pages. Lost them, or someone took them. Find them, and I shall be in your debt for at least another sixty years."
+ },
+ "host/1fa13fdc736bcb1f": {
+  "sig": "[\"It's... it's whole. The whole waltz. Do you know what this means?\", \"surprised\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "It's... it's whole. The whole waltz. Do you know what this means?"
+ },
+ "host/25bd8b89d14c016c": {
+  "sig": "[\"Oh dear. Oh, no. That's the right tune on entirely the wrong instrument.\", \"worried\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Oh dear. Oh, no. That's the right tune on entirely the wrong instrument."
+ },
+ "host/2bed2731b5f0437a": {
+  "sig": "[\"A host cannot leave before the last dance, my dear. It simply isn't done. And this waltz... never... finishes.\", \"sad\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "A host cannot leave before the last dance, my dear. It simply isn't done. And this waltz... never... finishes."
+ },
+ "host/4e17001ff3920719": {
+  "sig": "[\"Thank you for the dance. You count beautifully.\", \"happy\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Thank you for the dance. You count beautifully."
+ },
+ "host/4f7004d6e2d73620": {
+  "sig": "[\"It means it will End. And then the night ends, and then... no. No, no. Not yet!\", \"scared\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "It means it will END. And then the night ends, and then... no. No, no. Not yet!"
+ },
+ "host/5cbcf44c26eb624e": {
+  "sig": "[\"My eyes! My monocle!\", \"angry\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "My eyes! My monocle!"
+ },
+ "host/66b43fe22e6a90ac": {
+  "sig": "[\"I do not remember how it ends. I never got that far. Would you... would you count it for me?\", \"worried\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "I do not remember how it ends. I never got that far. Would you... would you count it for me?"
+ },
+ "host/79166de8263274fa": {
+  "sig": "[\"Ahem. Ahem. A guest! At last, a guest who isn't stuck on the second beat.\", \"delighted\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Ahem. AHEM. A guest! At last, a guest who isn't stuck on the second beat."
+ },
+ "host/798e8d24d794b603": {
+  "sig": "[\"And this key opens the mirror on the north wall. There's someone on the balcony who's been waiting even longer than I have.\", \"proud\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "And this key opens the mirror on the north wall. There's someone on the balcony who's been waiting even longer than I have."
+ },
+ "host/9229fb5360b34989": {
+  "sig": "[\"Ow! Rude!\", \"angry\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Ow! Rude!"
+ },
+ "host/ad9b1eff70da335f": {
+  "sig": "[\"Welcome, welcome to the Ashcum masquerade. I am your host. I have been your host for a remarkably long time.\", \"proud\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Welcome, welcome to the Ashcombe masquerade. I am your host. I have been your host for a remarkably long time."
+ },
+ "host/cd13fbd75fa30fe5": {
+  "sig": "[\"One more minute! I simply must insist on one more minute!\", \"angry\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "One more minute! I simply must insist on one more minute!"
+ },
+ "host/e79be8b5191724fe": {
+  "sig": "[\"Oh. Oh, my. It ended. The waltz ended, and I'm... still here. How wonderfully disappointing.\", \"delighted\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Oh. Oh, my. It ended. The waltz ended, and I'm... still here. How wonderfully disappointing."
+ },
+ "host/ef6d8a0fb8516659": {
+  "sig": "[\"From the top, if you'd be so kind. One, two, three...\", \"\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "From the top, if you'd be so kind. One, two, three..."
+ },
+ "host/f2fa425e9d0946a3": {
+  "sig": "[\"Here. I found this in my pocket after the clocks stopped. I think it belongs to whoever is brave enough to look.\", \"neutral\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Here. I found this in my pocket after the clocks stopped. I think it belongs to whoever is brave enough to look."
+ },
+ "host/f679de23e826d28e": {
+  "sig": "[\"Everyone seated. The band ready. Well then.\", \"sad\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "Everyone seated. The band ready. Well then."
+ },
+ "host/f9ea9407f7b1ce66": {
+  "sig": "[\"That was entirely uncalled for!\", \"angry\", {\"blend\": [[\"bm_fable\", 0.8], [\"bm_george\", 0.2]], \"fx\": \"ghost_hall\", \"lang\": \"en-gb\", \"speed\": 0.95}]",
+  "text": "That was entirely uncalled for!"
+ },
  "king/21f6db0b1ee64cd3": {
   "sig": "[\"One more minute. That's all. Just one more minute.\", \"\", {\"blend\": [[\"bm_daniel\", 1.0]], \"fx\": \"far\", \"lang\": \"en-gb\", \"pitch\": 0.9, \"speed\": 0.86}]",
   "text": "One more minute. That's all. Just one more minute."
+ },
+ "mara/018a2aac071e9cb5": {
+  "sig": "[\"Two chimes. Ten to go. Ten more rooms like that one, ten more ghosts who can't let go of midnight.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Two chimes. Ten to go. Ten more rooms like that one, ten more ghosts who can't let go of midnight."
+ },
+ "mara/01b239f12d2ab7f4": {
+  "sig": "[\"That's... fine. Doors do that. Old houses, draughts.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's... fine. Doors do that. Old houses, draughts."
+ },
+ "mara/0404bf89cac1a6e5": {
+  "sig": "[\"... and that's music. A waltz, from the ballroom. At least, most of one.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...and that's music. A waltz, from the ballroom. At least, most of one."
+ },
+ "mara/04ec6f95277ea135": {
+  "sig": "[\"Five more minutes. Well. One more minute.\", \"sleepy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Five more minutes. Well. One more minute."
+ },
+ "mara/0a7fbad23c481034": {
+  "sig": "[\"All three in place. The notes are right... but the timing still isn't written anywhere.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "All three in place. The notes are right... but the timing still isn't written anywhere."
+ },
+ "mara/0d85fc615888bc27": {
+  "sig": "[\"Chained. Not with iron, either. Those links are made of something that glows.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Chained. Not with iron, either. Those links are made of something that glows."
+ },
+ "mara/1039fd7bf2973e46": {
+  "sig": "[\"Right. Ashcum House, condition survey, attend at eleven fifty-nine exactly.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Right. Ashcombe House, condition survey, attend at eleven fifty-nine exactly."
+ },
+ "mara/13ea6aa2d925bf04": {
+  "sig": "[\"You've got the watch. The clock wants it, I can hear it from here. I'll come with you.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You've got the watch. The clock wants it, I can hear it from here. I'll come with you."
+ },
+ "mara/14e294a42b3fbdae": {
+  "sig": "[\"A king in a white mask, walking to the ballroom one minute before midnight.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A king in a white mask, walking to the ballroom one minute before midnight."
+ },
+ "mara/192b116bf82472f1": {
+  "sig": "[\"And this one too. One minute to twelve, all over the house.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And this one too. One minute to twelve, all over the house."
+ },
+ "mara/19c0aa9ad53f1df0": {
+  "sig": "[\"Three sheets. The notes are right on all of them. But which stand does each belong on?\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Three sheets. The notes are right on all of them. But which stand does each belong on?"
+ },
+ "mara/1ebebe606e57f955": {
+  "sig": "[\"You're waiting for the waltz to end.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're waiting for the waltz to end."
+ },
+ "mara/1f3933b37884a05e": {
+  "sig": "[\"Oh, that's good. Almond, and something like snow. I'm eating cake from eighteen ninety-one.\", \"delighted\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Oh, that's good. Almond, and something like snow. I'm eating cake from 1891."
+ },
+ "mara/2002380836115581": {
+  "sig": "[\"The sort of client who pays double. Torch, notebook, tape measure. Let's be quick.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The sort of client who pays double. Torch, notebook, tape measure. Let's be quick."
+ },
+ "mara/215cb23fe42a89c1": {
+  "sig": "[\"The watch is ticking in my pocket. The clock isn't. One of them is wrong.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The watch is ticking in my pocket. The clock isn't. One of them is wrong."
+ },
+ "mara/22470aa59f64ba85": {
+  "sig": "[\"One more minute.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One more minute."
+ },
+ "mara/224fc76d6b6c3fea": {
+  "sig": "[\"Which sheet goes on the cello stand?\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the cello stand?"
+ },
+ "mara/24d0056a43c285ab": {
+  "sig": "[\"Then we'd better get counting.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Then we'd better get counting."
+ },
+ "mara/25688a7564e45af0": {
+  "sig": "[\"Eleven fifty-nine again. Somebody in this house really hates midnight.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Eleven fifty-nine again. Somebody in this house really hates midnight."
+ },
+ "mara/291b1be188d344f8": {
+  "sig": "[\"Go on. Hold it up. I'll count you in.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Go on. Hold it up. I'll count you in."
+ },
+ "mara/29380631ff3a5c74": {
+  "sig": "[\"The flute part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The flute part, in its place. You can almost hear it."
+ },
+ "mara/2c8ada4669ffc912": {
+  "sig": "[\"She's not a ghost. She's... paused. Mid-note.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "She's not a ghost. She's... paused. Mid-note."
+ },
+ "mara/32389625089228ee": {
+  "sig": "[\"The violin part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The violin part, in its place. You can almost hear it."
+ },
+ "mara/340dda3d7e25d26b": {
+  "sig": "[\"Cold in here. And the flame's pointing down the corridor like a dog that's seen a squirrel.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Cold in here. And the flame's pointing down the corridor like a dog that's seen a squirrel."
+ },
+ "mara/37bf7c07b880eab7": {
+  "sig": "[\"You're hovering behind a curtain about a foot too short for you.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're hovering behind a curtain about a foot too short for you."
+ },
+ "mara/382bad8c1442182e": {
+  "sig": "[\"It's wedged behind sixty years of fallen plaster. On the night itself, though...\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "It's wedged behind sixty years of fallen plaster. On the night itself, though..."
+ },
+ "mara/38739b9de0f5a6e4": {
+  "sig": "[\"Which sheet goes on the violin stand?\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the violin stand?"
+ },
+ "mara/3bbf9482add8646a": {
+  "sig": "[\"He hums before he moves. And he can't take his eyes off the band.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "He hums before he moves. And he can't take his eyes off the band."
+ },
+ "mara/3fc4f829ef61a300": {
+  "sig": "[\"How long do you think you've been standing here?\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "How long do you think you've been standing here?"
+ },
+ "mara/4075919c8794b9d2": {
+  "sig": "[\"A carved violin on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved violin on the stand. The page that should be here is missing."
+ },
+ "mara/47e88e826a24b8d3": {
+  "sig": "[\"The Porter's back at the desk. And this watch is ticking toward a minute that never comes.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Porter's back at the desk. And this watch is ticking toward a minute that never comes."
+ },
+ "mara/4d246de0f37c9a59": {
+  "sig": "[\"My reflection's a second late. I'll pretend I didn't see that.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "My reflection's a second late. I'll pretend I didn't see that."
+ },
+ "mara/507972fe6799d58b": {
+  "sig": "[\"It's a long story. It's mostly one minute long.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "It's a long story. It's mostly one minute long."
+ },
+ "mara/5208622231069ae6": {
+  "sig": "[\"... Hello? Hollins Trust. I'm expected.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...Hello? Hollins Trust. I'm expected."
+ },
+ "mara/56ceb8cd822a5b45": {
+  "sig": "[\"Someone's at the window. Someone with very good posture.\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Someone's at the window. Someone with very good posture."
+ },
+ "mara/5d437e8b537a423f": {
+  "sig": "[\"Which sheet goes on the flute stand?\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Which sheet goes on the flute stand?"
+ },
+ "mara/68a730141f76a059": {
+  "sig": "[\"Still hot. I'm not going to ask how.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Still hot. I'm not going to ask how."
+ },
+ "mara/7373f8d1a3267389": {
+  "sig": "[\"Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it.\", \"delighted\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Breath marks. A held note in the fourth bar. The third beat was never missing. They just never waited for it."
+ },
+ "mara/754d065a6fbf0dc7": {
+  "sig": "[\"... -ight! Oh! Oh my goodness. Where did the audience go?\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...-ight! Oh! Oh my goodness. Where did the audience go?"
+ },
+ "mara/78e277842cdbc55f": {
+  "sig": "[\"Right. Notebook. Two facts about time, side by side.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Right. Notebook. Two facts about time, side by side."
+ },
+ "mara/7cbadfe5b14bdb42": {
+  "sig": "[\"Three stands. Violin, cello, flute. And all three are missing a page.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Three stands. Violin, cello, flute. And all three are missing a page."
+ },
+ "mara/80f0ebce24480fdd": {
+  "sig": "[\"The cello part, in its place. You can almost hear it.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The cello part, in its place. You can almost hear it."
+ },
+ "mara/8d7030c4f7c274f4": {
+  "sig": "[\"Moth-eaten evening wear and a single dancing shoe. Somebody left in a hurry, or didn't leave.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Moth-eaten evening wear and a single dancing shoe. Somebody left in a hurry, or didn't leave."
+ },
+ "mara/9479e8425d4e57d8": {
+  "sig": "[\"And the clock struck. One chime. One lamp lit. Eleven to go.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And the clock struck. One chime. One lamp lit. Eleven to go."
+ },
+ "mara/9b0ecfd1a9ed1699": {
+  "sig": "[\"And there's a light by the stairs that I definitely didn't see from outside.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And there's a light by the stairs that I definitely didn't see from outside."
+ },
+ "mara/a5272479b9014b54": {
+  "sig": "[\"A raincoat. Bright yellow. Of course it's the one day I leave it in the boot.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A raincoat. Bright yellow. Of course it's the one day I leave it in the boot."
+ },
+ "mara/a64ae31dc055f69a": {
+  "sig": "[\"One, two, three. I'll take the one.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One, two, three. I'll take the one."
+ },
+ "mara/a7fb0fbbe05b1c2f": {
+  "sig": "[\"You're... see-through.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "You're... see-through."
+ },
+ "mara/ae40d165d8d6377c": {
+  "sig": "[\"A door that only exists in lantern-light. I'm writing that down. Then I'm going through it.\", \"delighted\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A door that only exists in lantern-light. I'm writing that down. Then I'm going through it."
+ },
+ "mara/b0e343b86868294d": {
+  "sig": "[\"Candles. Music. People. It's the party. It's still the party.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Candles. Music. People. It's the party. It's still the party."
+ },
+ "mara/ba72cce6c7e7be79": {
+  "sig": "[\"... The flame's leaning. There's no draught, and it's leaning west.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...The flame's leaning. There's no draught, and it's leaning west."
+ },
+ "mara/bd9ccb64df2a9f64": {
+  "sig": "[\"Still warm. The wick's been trimmed. Somebody wanted me to have this.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Still warm. The wick's been trimmed. Somebody wanted me to have this."
+ },
+ "mara/bfb63891ee778096": {
+  "sig": "[\"Mantel clock. Eleven fifty-nine. Stopped, and warm to the touch.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Mantel clock. Eleven fifty-nine. Stopped, and warm to the touch."
+ },
+ "mara/c0ce48b89f13880a": {
+  "sig": "[\"Who books a survey for one minute to midnight on New Year's Eve?\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Who books a survey for one minute to midnight on New Year's Eve?"
+ },
+ "mara/ceeb70d374e06620": {
+  "sig": "[\"A carved cello on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved cello on the stand. The page that should be here is missing."
+ },
+ "mara/cfc7c15f1acf43cf": {
+  "sig": "[\"That's it. That's the cello part.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the cello part."
+ },
+ "mara/d0b64bd10e1d8e7b": {
+  "sig": "[\"I was out for one minute. It was the best minute of my life.\", \"sleepy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "I was out for one minute. It was the best minute of my life."
+ },
+ "mara/d2bd43485303e6b3": {
+  "sig": "[\"Every clock in the place stopped at the same minute. That isn't a power cut. That's a decision.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Every clock in the place stopped at the same minute. That isn't a power cut. That's a decision."
+ },
+ "mara/d46f8171171f2132": {
+  "sig": "[\"One, two, three. One, two, three. One, two... and the fourth bar never gets its third beat.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "One, two, three. One, two, three. One, two... and the fourth bar never gets its third beat."
+ },
+ "mara/d8afc0f4a797b4a7": {
+  "sig": "[\"Since the second verse? Three minutes? Why are you looking at me like that?\", \"worried\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Since the second verse? Three minutes? Why are you looking at me like that?"
+ },
+ "mara/daffc36d40342dfa": {
+  "sig": "[\"A carved flute on the stand. The page that should be here is missing.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A carved flute on the stand. The page that should be here is missing."
+ },
+ "mara/e08631fb5243cbc4": {
+  "sig": "[\"Mara Bell. Singer, between engagements. I followed a waltz in here and the whole world held its breath.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Mara Bell. Singer, between engagements. I followed a waltz in here and the whole world held its breath."
+ },
+ "mara/e378ed6c8f2ef1f9": {
+  "sig": "[\"Everyone signed in by eleven fifty-eight. Then every clock stopped at eleven fifty-nine. Whatever happened here, it happened in that minute.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Everyone signed in by 11:58. Then every clock stopped at 11:59. Whatever happened here, it happened in that minute."
+ },
+ "mara/e47ddd6535a61f95": {
+  "sig": "[\"Moved on the night it happened. So it's moved now, too. The house keeps what would have lasted.\", \"delighted\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Moved on the night it happened. So it's moved now, too. The house keeps what would have lasted."
+ },
+ "mara/e8b134b840e451b6": {
+  "sig": "[\"A pocket watch. Stopped at... no. It's moving. Barely.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "A pocket watch. Stopped at... no. It's moving. Barely."
+ },
+ "mara/e8ec353603e9ceb4": {
+  "sig": "[\"And the waltz is wrong. It stumbles, every time, in the same place.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "And the waltz is wrong. It stumbles, every time, in the same place."
+ },
+ "mara/ee206d51a439b8be": {
+  "sig": "[\"The watch is ticking faster. Come on. One more minute. Yours, this time.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The watch is ticking faster. Come on. One more minute. Yours, this time."
+ },
+ "mara/eecbf4c98af3ce57": {
+  "sig": "[\"That's it. That's the violin part.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the violin part."
+ },
+ "mara/efaa681556c0c9e3": {
+  "sig": "[\"Sold, and still nobody's moved in. Or out.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Sold, and still nobody's moved in. Or out."
+ },
+ "mara/f32f4388493ffb5a": {
+  "sig": "[\"... Sixty years later, it's mostly mould. Never mind. Seconds were always a mistake.\", \"sad\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "...Sixty years later, it's mostly mould. Never mind. Seconds were always a mistake."
+ },
+ "mara/f4089552981e0fe8": {
+  "sig": "[\"That's it. That's the flute part.\", \"happy\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "That's it. That's the flute part."
+ },
+ "mara/f474d8f4ff0c1e3d": {
+  "sig": "[\"The Grand Ballroom. Sixty years of dust, and one clock in the corner glowing green as a cat's eye.\", \"surprised\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Grand Ballroom. Sixty years of dust, and one clock in the corner glowing green as a cat's eye."
+ },
+ "mara/f82e708760dfa58c": {
+  "sig": "[\"Violin: the moon. Cello: the star. Flute: the sun.\", \"determined\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Violin: the moon. Cello: the star. Flute: the sun."
+ },
+ "mara/fadf6269a8dedfa3": {
+  "sig": "[\"Very tidy. Very ominous.\", \"smug\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "Very tidy. Very ominous."
+ },
+ "mara/fb79b339676685a1": {
+  "sig": "[\"He keeps drifting back to the same hook. Number seven. The only empty one.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "He keeps drifting back to the same hook. Number seven. The only empty one."
+ },
+ "mara/fec757de66557a2c": {
+  "sig": "[\"The Grand Clock. Eleven fifty-nine. The pendulum's trembling, like it's trying very hard not to swing.\", \"curious\", {\"blend\": [[\"bf_isabella\", 1.0]], \"fx\": \"dry\", \"lang\": \"en-gb\", \"speed\": 1.0}]",
+  "text": "The Grand Clock. Eleven fifty-nine. The pendulum's trembling, like it's trying very hard not to swing."
+ },
+ "narrator/03cb99fd20fc3f04": {
+  "sig": "[\"Use the Midnight Watch on the stage to see an echo of the band.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Use the Midnight Watch on the stage to see an echo of the band."
+ },
+ "narrator/0413fbc406869bab": {
+  "sig": "[\"Try the broken piano in Now, the dancers in Then, and the painted folding screen near the stage.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Try the broken piano in Now, the dancers in Then, and the painted folding screen near the stage."
+ },
+ "narrator/08ff0345b5110880": {
+  "sig": "[\"The watch hums. The stage remembers, but not yet clearly enough.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The watch hums. The stage remembers, but not yet clearly enough."
+ },
+ "narrator/098ca261c007ea5b": {
+  "sig": "[\"The flame leans toward the west door, into the guest wing. Raise the lantern in the dark corridor.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The flame leans toward the west door, into the guest wing. Raise the lantern in the dark corridor."
+ },
+ "narrator/0b2df99e2f2cd744": {
+  "sig": "[\"Return to the Grand Clock.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Return to the Grand Clock."
+ },
+ "narrator/0fc92800f64581f4": {
+  "sig": "[\"Find out what the Night Porter wants.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Find out what the Night Porter wants."
+ },
+ "narrator/1026a43d31470ee6": {
+  "sig": "[\"He keeps returning to the empty hook marked seven. Hang your coat on hook seven.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "He keeps returning to the empty hook marked 7. Hang your coat on hook 7."
+ },
+ "narrator/159308c0b359b709": {
+  "sig": "[\"Reveal the hidden timing marks with the lantern.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Reveal the hidden timing marks with the lantern."
+ },
+ "narrator/167ce8c19cebf1b6": {
+  "sig": "[\"You have two facts about time. Put them together.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "You have two facts about time. Put them together."
+ },
+ "narrator/18255e38e02c5a80": {
+  "sig": "[\"Look for a gilded pedestal clock glowing green near the ballroom entrance.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Look for a gilded pedestal clock glowing green near the ballroom entrance."
+ },
+ "narrator/18615cb6640978ef": {
+  "sig": "[\"The balcony door is the tall mirror in the middle of the north wall.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The balcony door is the tall mirror in the middle of the north wall."
+ },
+ "narrator/1a87a07e27ff0337": {
+  "sig": "[\"The Porter has gone back to his old post.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Porter has gone back to his old post."
+ },
+ "narrator/1ae7af13fab78e0a": {
+  "sig": "[\"Hold Use with the lantern selected while facing each of the three stands until the marks glow.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Hold Use with the lantern selected while facing each of the three stands until the marks glow."
+ },
+ "narrator/20937444d838f476": {
+  "sig": "[\"Follow the gravel drive past the fountain to the porch steps.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Follow the gravel drive past the fountain to the porch steps."
+ },
+ "narrator/29e2a87b9b242f2d": {
+  "sig": "[\"Take the lantern from the table near the stairs.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Take the lantern from the table near the stairs."
+ },
+ "narrator/2c0c51496ad114e3": {
+  "sig": "[\"The Porter's gift is a pocket watch stopped at eleven fifty-nine. Clocks remember things.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Porter's gift is a pocket watch stopped at 11:59. Clocks remember things."
+ },
+ "narrator/3048285794280d12": {
+  "sig": "[\"He's hiding in the mirrors. When one frosts over, flare the lantern at it.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "He's hiding in the mirrors. When one frosts over, flare the lantern at it."
+ },
+ "narrator/313e712dc8cc6270": {
+  "sig": "[\"Climb the staircase to the Grand Clock on the landing.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Climb the staircase to the Grand Clock on the landing."
+ },
+ "narrator/39cdffc3a2750b5a": {
+  "sig": "[\"Go up onto the stage and inspect the music stands.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Go up onto the stage and inspect the music stands."
+ },
+ "narrator/3a3f127b827dd340": {
+  "sig": "[\"Something calming would help.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Something calming would help."
+ },
+ "narrator/3a7e5da95c53e13c": {
+  "sig": "[\"Go back to the entrance hall.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Go back to the entrance hall."
+ },
+ "narrator/41f661955ff82b6f": {
+  "sig": "[\"In the Journal's Deductions page, link 'Every clock says eleven fifty-nine' with 'The register stops at eleven fifty-eight'.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "In the Journal's Deductions page, link 'Every clock says 11:59' with 'The register stops at 11:58'."
+ },
+ "narrator/44534c7db265b4d4": {
+  "sig": "[\"Listen. The hall should be full of ticking. It isn't.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Listen. The hall should be full of ticking. It isn't."
+ },
+ "narrator/4a87eeedf6528f7c": {
+  "sig": "[\"Inspect the clocks: the Grand Clock on the landing, the mantel clock over the hearth, the wall clock by the desk.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Inspect the clocks: the Grand Clock on the landing, the mantel clock over the hearth, the wall clock by the desk."
+ },
+ "narrator/4b2d5411d6c8609c": {
+  "sig": "[\"Enter the Grand Ballroom.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Enter the Grand Ballroom."
+ },
+ "narrator/4b99fceb309d15d4": {
+  "sig": "[\"Raise the lantern over each stand.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Raise the lantern over each stand."
+ },
+ "narrator/4d4489040e754b83": {
+  "sig": "[\"Stand near the musicians' stage and listen to a full phrase.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Stand near the musicians' stage and listen to a full phrase."
+ },
+ "narrator/4d69a1951423151b": {
+  "sig": "[\"Watch the lantern's flame. It leans toward anything supernatural.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Watch the lantern's flame. It leans toward anything supernatural."
+ },
+ "narrator/522860b8e6008198": {
+  "sig": "[\"The Field Guide has a thought, if you want it. Press the hint button.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Field Guide has a thought, if you want it. Press the hint button."
+ },
+ "narrator/53d7271924ba5b21": {
+  "sig": "[\"Recall where each musician stood.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Recall where each musician stood."
+ },
+ "narrator/5a96c11156af937b": {
+  "sig": "[\"Walk through the east double doors.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk through the east double doors."
+ },
+ "narrator/5b562704ccad9b55": {
+  "sig": "[\"The Gloam Lantern. Hold the use button to raise it and see what's hidden. Its flame leans toward anything uncanny.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Gloam Lantern. Hold the use button to raise it and see what's hidden. Its flame leans toward anything uncanny."
+ },
+ "narrator/5b833f93d509eb24": {
+  "sig": "[\"Hit the mirror he's hiding in with a lantern flare. Then set the chairs on the glowing stars. Then dance.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Hit the mirror he's hiding in with a lantern flare. Then set the chairs on the glowing stars. Then dance."
+ },
+ "narrator/64d38f5c462124c9": {
+  "sig": "[\"Walk through the mirror-door on the north wall and interact with the figure on the balcony.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk through the mirror-door on the north wall and interact with the figure on the balcony."
+ },
+ "narrator/65adff5532e22ea8": {
+  "sig": "[\"Press the interact button on every one. Listen for the low note.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Press the interact button on every one. Listen for the low note."
+ },
+ "narrator/694335429d0c99bc": {
+  "sig": "[\"The house is the large, lit building at the end of the drive. You can't miss it, though you could try.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The house is the large, lit building at the end of the drive. You can't miss it, though you could try."
+ },
+ "narrator/6a40e91dd7a991e1": {
+  "sig": "[\"Count along with the music.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Count along with the music."
+ },
+ "narrator/6a7c54e619b92db8": {
+  "sig": "[\"Walk to the round table left of the stairs and interact with the lantern.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk to the round table left of the stairs and interact with the lantern."
+ },
+ "narrator/6c6492ccc9a266b8": {
+  "sig": "[\"Put each sheet on its musician's stand.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Put each sheet on its musician's stand."
+ },
+ "narrator/6d11638284a47c15": {
+  "sig": "[\"Observation added to the Field Journal: the Night Porter keeps returning to hook seven.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Observation added to the Field Journal: the Night Porter keeps returning to hook 7."
+ },
+ "narrator/70c0c20cd8f272be": {
+  "sig": "[\"Hold the Use button to raise the lantern, and sweep it along the north wall of the corridor near the far end. A doorway is hiding there.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Hold the Use button to raise the lantern, and sweep it along the north wall of the corridor near the far end. A doorway is hiding there."
+ },
+ "narrator/739c1c5920ffc1d4": {
+  "sig": "[\"Walk with the movement keys or the left stick, and look around with the mouse or the right stick. Press interact to inspect things.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk with the movement keys or the left stick, and look around with the mouse or the right stick. Press interact to inspect things."
+ },
+ "narrator/74cf8b4e85a1fccb": {
+  "sig": "[\"One clock in here isn't stopped. It's holding its breath.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "One clock in here isn't stopped. It's holding its breath."
+ },
+ "narrator/75d33f458b753f17": {
+  "sig": "[\"Focus on the Porter for a few seconds to observe him. Notice where he keeps drifting.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Focus on the Porter for a few seconds to observe him. Notice where he keeps drifting."
+ },
+ "narrator/76b84fbdfe96fb61": {
+  "sig": "[\"Written on the wallpaper in light: Every Coat Returned. Every Guest Accounted For.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Written on the wallpaper in light: EVERY COAT RETURNED. EVERY GUEST ACCOUNTED FOR."
+ },
+ "narrator/77f86a28c9a77ae2": {
+  "sig": "[\"The Midnight Watch. Switch to it from your tools, and use it at clocks that remember.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Midnight Watch. Switch to it from your tools, and use it at clocks that remember."
+ },
+ "narrator/7aa3ebd990ef7f6b": {
+  "sig": "[\"Moon sheet: on the piano (Now). Star sheet: held by a masked dancer near the floor's west side (Then). Sun sheet: push the folding screen aside in Then; it stays moved in Now.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Moon sheet: on the piano (Now). Star sheet: held by a masked dancer near the floor's west side (Then). Sun sheet: push the folding screen aside in Then; it stays moved in Now."
+ },
+ "narrator/7d90781cfe28dca7": {
+  "sig": "[\"Look around the entrance hall. Something about the clocks.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Look around the entrance hall. Something about the clocks."
+ },
+ "narrator/834c3cdd7746e1c1": {
+  "sig": "[\"Follow the lantern's flame.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Follow the lantern's flame."
+ },
+ "narrator/84884f42ce7a9f43": {
+  "sig": "[\"A small round table near the bottom of the staircase has a lantern on it.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "A small round table near the bottom of the staircase has a lantern on it."
+ },
+ "narrator/8cbee8928378dae4": {
+  "sig": "[\"Find out what's wrong with the waltz.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Find out what's wrong with the waltz."
+ },
+ "narrator/8e2ec66c1f8254ca": {
+  "sig": "[\"Explore the estate freely. Ten chimes remain.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Explore the estate freely. Ten chimes remain."
+ },
+ "narrator/92dd8a1164e909ae": {
+  "sig": "[\"The Host gave you a key.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Host gave you a key."
+ },
+ "narrator/93dadf165db51dd2": {
+  "sig": "[\"The Grand Clock is on the hall's landing.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Grand Clock is on the hall's landing."
+ },
+ "narrator/958306ccffd261b6": {
+  "sig": "[\"There's a tea trolley at the west end of the corridor.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "There's a tea trolley at the west end of the corridor."
+ },
+ "narrator/98e40acf1acefd21": {
+  "sig": "[\"He's proud, he's lonely and he cannot leave before the last dance.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "He's proud, he's lonely and he cannot leave before the last dance."
+ },
+ "narrator/99d9b5892207898e": {
+  "sig": "[\"Three torn sheets: one in the present, one on the sealed night, one hidden in both.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Three torn sheets: one in the present, one on the sealed night, one hidden in both."
+ },
+ "narrator/9b128c805bba8870": {
+  "sig": "[\"Make a deduction in your Field Journal.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Make a deduction in your Field Journal."
+ },
+ "narrator/a1e04caeb7db9fab": {
+  "sig": "[\"Use the Midnight Watch at the Grand Clock.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Use the Midnight Watch at the Grand Clock."
+ },
+ "narrator/a3552e3cc0b89f22": {
+  "sig": "[\"Phase one: flare (F / X / \\u25a1) the mirror that frosts over. Phase two: push three chairs onto the stars while avoiding the dancers. Phase three: press Interact on each beat 'one'.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Phase 1: flare (F / X / □) the mirror that frosts over. Phase 2: push three chairs onto the stars while avoiding the dancers. Phase 3: press Interact on each beat '1'."
+ },
+ "narrator/a7bac74dc3d65a90": {
+  "sig": "[\"Find the ballroom's anchor clock and shift to the sealed night.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Find the ballroom's anchor clock and shift to the sealed night."
+ },
+ "narrator/a7fd7070db7f7f93": {
+  "sig": "[\"Stand on the stage, select the Watch and use it. Watch which sheet each musician plays.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Stand on the stage, select the Watch and use it. Watch which sheet each musician plays."
+ },
+ "narrator/aa603bd993504641": {
+  "sig": "[\"You come round, a little further back. The house waits politely.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "You come round, a little further back. The house waits politely."
+ },
+ "narrator/ad5b4791a56c08ec": {
+  "sig": "[\"Go up to the front door of Ashcum House.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Go up to the front door of Ashcombe House."
+ },
+ "narrator/ae40f0b95ec4dbce": {
+  "sig": "[\"Select the Midnight Watch (press two, or use the equipment wheel) and use it in front of the Grand Clock.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Select the Midnight Watch (press 2, or use the equipment wheel) and use it in front of the Grand Clock."
+ },
+ "narrator/b67acf59e231c928": {
+  "sig": "[\"Match the symbol on each sheet to the musician who played it.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Match the symbol on each sheet to the musician who played it."
+ },
+ "narrator/b9570b971fa58f06": {
+  "sig": "[\"Mara Bell joins you. Switch character at the hall wardrobe.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Mara Bell joins you. Switch character at the hall wardrobe."
+ },
+ "narrator/bd47f35d9cfaab22": {
+  "sig": "[\"Through the watch: the band, on the night itself. Each player holds up their page as the waltz begins.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Through the watch: the band, on the night itself. Each player holds up their page as the waltz begins."
+ },
+ "narrator/c14fa32c8a4e3235": {
+  "sig": "[\"Settle the Forgotten Host.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Settle the Forgotten Host."
+ },
+ "narrator/c2234823095909ce": {
+  "sig": "[\"Your composure candles are relit.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Your composure candles are relit."
+ },
+ "narrator/c3768b53c40aaf6a": {
+  "sig": "[\"Push the three chairs onto the glowing stars. Mind the dancers.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Push the three chairs onto the glowing stars. Mind the dancers."
+ },
+ "narrator/c64dab1633f69f09": {
+  "sig": "[\"The chains on the east doors are gone.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The chains on the east doors are gone."
+ },
+ "narrator/c70f36a531fbc1f6": {
+  "sig": "[\"He's polite, he's confused, and he keeps doing the same thing. Watch what he does.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "He's polite, he's confused, and he keeps doing the same thing. Watch what he does."
+ },
+ "narrator/ca40d94c9a5dc745": {
+  "sig": "[\"Find the three missing sheets of music.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Find the three missing sheets of music."
+ },
+ "narrator/cb688a9657a2f35a": {
+  "sig": "[\"Open the Field Journal, and link two clues to make a deduction.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Open the Field Journal, and link two clues to make a deduction."
+ },
+ "narrator/cf16124f8f9c7a19": {
+  "sig": "[\"Interact with the tea set on the trolley to relight your candles.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Interact with the tea set on the trolley to relight your candles."
+ },
+ "narrator/cf9d8dcb1e6b736f": {
+  "sig": "[\"There's a light in the hall that nobody lit.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "There's a light in the hall that nobody lit."
+ },
+ "narrator/d0fd85c40f6174b4": {
+  "sig": "[\"The stands remember who played what.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The stands remember who played what."
+ },
+ "narrator/d4b71bc02fcbf17a": {
+  "sig": "[\"The ballroom is through the double doors on the east side of the hall.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The ballroom is through the double doors on the east side of the hall."
+ },
+ "narrator/d591798c4e99ddd2": {
+  "sig": "[\"Walk to the front door at the top of the porch steps. It will do the rest.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk to the front door at the top of the porch steps. It will do the rest."
+ },
+ "narrator/d606c9ae274b452c": {
+  "sig": "[\"Ashcum House. The last job of the year.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Ashcombe House. The last job of the year."
+ },
+ "narrator/d60b683efab056b0": {
+  "sig": "[\"Walk east along the corridor and through the door into the hall. The Porter is at the reception desk.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Walk east along the corridor and through the door into the hall. The Porter is at the reception desk."
+ },
+ "narrator/d90bb48ab0dd62a0": {
+  "sig": "[\"Return to the entrance hall through the guest wing.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Return to the entrance hall through the guest wing."
+ },
+ "narrator/d9d1e40fa43e2939": {
+  "sig": "[\"Inspect three clocks (any of the Grand Clock, the mantel clock, the wall clock near the desk, or the clock in the guest wing). They all say the same thing.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Inspect three clocks (any of the Grand Clock, the mantel clock, the wall clock near the desk, or the clock in the guest wing). They all say the same thing."
+ },
+ "narrator/dbcc58ba965977c6": {
+  "sig": "[\"Check the Collection page to see what you're missing.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Check the Collection page to see what you're missing."
+ },
+ "narrator/e07013cfb41f833f": {
+  "sig": "[\"The violin, cello and flute stands are carved with their instruments. Your echo showed who held which sheet.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The violin, cello and flute stands are carved with their instruments. Your echo showed who held which sheet."
+ },
+ "narrator/e20ad0f77b1c2f8a": {
+  "sig": "[\"Two chimes down, ten to go.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Two chimes down, ten to go."
+ },
+ "narrator/e5a06acc8a210097": {
+  "sig": "[\"The map marks rooms that still have secrets.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The map marks rooms that still have secrets."
+ },
+ "narrator/e5a5a1b956f22834": {
+  "sig": "[\"The watch hands tremble, then settle. Nothing here remembers enough.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The watch hands tremble, then settle. Nothing here remembers enough."
+ },
+ "narrator/e7eaeb166b2dbbf5": {
+  "sig": "[\"You've finished the vertical slice. Hunt for collectibles, try the costumes and the Paranormal Extras.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "You've finished the vertical slice. Hunt for collectibles, try the costumes and the Paranormal Extras."
+ },
+ "narrator/e99ad14cf9e1b3ac": {
+  "sig": "[\"Violin (left) gets the Moon, cello (middle) gets the Star, flute (right) gets the Sun.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Violin (left) gets the Moon, cello (middle) gets the Star, flute (right) gets the Sun."
+ },
+ "narrator/e9df21978ab14fc0": {
+  "sig": "[\"Ashcum House. Private. Underneath, in newer paint: Sold.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "ASHCOMBE HOUSE. PRIVATE. Underneath, in newer paint: SOLD."
+ },
+ "narrator/ec75b03cebb82ce1": {
+  "sig": "[\"Go back to the entrance hall and walk up to the Grand Clock.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Go back to the entrance hall and walk up to the Grand Clock."
+ },
+ "narrator/ee586cb122ee0658": {
+  "sig": "[\"Someone has left an enormous nightcap on the pillow. It's yours now. Find it in the wardrobe.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Someone has left an enormous nightcap on the pillow. It's yours now. Find it in the wardrobe."
+ },
+ "narrator/eee727787d6c885e": {
+  "sig": "[\"Step out onto the balcony.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Step out onto the balcony."
+ },
+ "narrator/f28d97fcfb9e65b9": {
+  "sig": "[\"Open the Field Journal and look at your clues about the clocks and the guest register.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Open the Field Journal and look at your clues about the clocks and the guest register."
+ },
+ "narrator/f34a3e0bb0824552": {
+  "sig": "[\"Relight your composure at the tea trolley.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Relight your composure at the tea trolley."
+ },
+ "narrator/f35a490e2ea9a49f": {
+  "sig": "[\"The Grand Clock strikes twice. Two of twelve lamps burn on its face. Somewhere above, a door that wasn't there unlocks.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The Grand Clock strikes twice. Two of twelve lamps burn on its face. Somewhere above, a door that wasn't there unlocks."
+ },
+ "narrator/f76706f02d3482ce": {
+  "sig": "[\"The notes are right, but something is still missing from the page.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "The notes are right, but something is still missing from the page."
+ },
+ "narrator/fcb3878b950b3f4b": {
+  "sig": "[\"Stand at the green-glowing anchor clock, select the Midnight Watch and use it to shift the room to Then.\", \"\", {\"blend\": [[\"bm_lewis\", 1.0]], \"fx\": \"narrator\", \"lang\": \"en-gb\", \"speed\": 0.97}]",
+  "text": "Stand at the green-glowing anchor clock, select the Midnight Watch and use it to shift the room to Then."
  },
  "pip/16c5a149ea7a6cac": {
   "sig": "[\"Oh! You can see me? Nobody sees me. I'm very good at hiding.\", \"scared\", {\"blend\": [[\"bf_alice\", 0.7], [\"bf_lily\", 0.3]], \"fx\": \"ghost_small\", \"lang\": \"en-gb\", \"pitch\": 1.18, \"speed\": 1.0}]",
@@ -14,5 +1078,69 @@
  "pip/ffbee25e88c1265f": {
   "sig": "[\"Don't tell Mister Porter I'm up. He's ever so sad. Somebody never came for their coat. Hook seven. He keeps going back to it.\", \"worried\", {\"blend\": [[\"bf_alice\", 0.7], [\"bf_lily\", 0.3]], \"fx\": \"ghost_small\", \"lang\": \"en-gb\", \"pitch\": 1.18, \"speed\": 1.0}]",
   "text": "Don't tell Mr Porter I'm up. He's ever so sad. Somebody never came for their coat. Hook seven. He keeps going back to it."
+ },
+ "porter/0fdfabb5dd4a68e3": {
+  "sig": "[\"Am I? How embarrassing. I do apologise. It's been a very long minute.\", \"worried\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Am I? How embarrassing. I do apologise. It's been a very long minute."
+ },
+ "porter/37087ddf7423de19": {
+  "sig": "[\"Every guest's coat is on its hook. Every guest but one. I can't finish my shift with a hook still empty, you understand.\", \"sad\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Every guest's coat is on its hook. Every guest but one. I can't finish my shift with a hook still empty, you understand."
+ },
+ "porter/3a3edb18d081f5f5": {
+  "sig": "[\"Welcome back. Ashcum at your service, more or less.\", \"happy\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Welcome back. Ashcombe at your service, more or less."
+ },
+ "porter/3eaefe0cbad5814c": {
+  "sig": "[\"Sixty years I've been waiting to say it. Cloakroom closed!\", \"delighted\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Sixty years I've been waiting to say it. Cloakroom closed!"
+ },
+ "porter/52db2d23e4052a1f": {
+  "sig": "[\"Oh. Oh, that's... that's every hook. Every single one.\", \"delighted\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Oh. Oh, that's... that's every hook. Every single one."
+ },
+ "porter/644a68ec07b62281": {
+  "sig": "[\"Here. The master left this at the desk, the night the clocks stopped. It's been ticking ever since, poor thing.\", \"happy\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Here. The master left this at the desk, the night the clocks stopped. It's been ticking ever since, poor thing."
+ },
+ "porter/64b0df50b0bec8b5": {
+  "sig": "[\"Your coat, madam, sir? I really must insist. Hook seven is so very lonely.\", \"worried\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Your coat, madam, sir? I really must insist. Hook seven is so very lonely."
+ },
+ "porter/89d26355405d9d26": {
+  "sig": "[\"The master never took his off. Said he'd be leaving at midnight.\", \"neutral\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "The master never took his off. Said he'd be leaving at midnight."
+ },
+ "porter/9f687a4ad5dfa4ae": {
+  "sig": "[\"Thinking, are we? The Field Journal is very good for that. Put two true things side by side.\", \"curious\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Thinking, are we? The Field Journal is very good for that. Put two true things side by side."
+ },
+ "porter/9fcacb344c35260a": {
+  "sig": "[\"Good evening, good evening. Welcome to Ashcum. May I take your coat?\", \"happy\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Good evening, good evening. Welcome to Ashcombe. May I take your coat?"
+ },
+ "porter/a2a4c0837d9e655a": {
+  "sig": "[\"Sign here, if you'd be so kind. Your name, and the time. It's always the same time.\", \"happy\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Sign here, if you'd be so kind. Your name, and the time. It's always the same time."
+ },
+ "porter/acbcfda35823ef36": {
+  "sig": "[\"The Grand Clock remembers more than most. It's on the landing. Do mind the third stair.\", \"neutral\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "The Grand Clock remembers more than most. It's on the landing. Do mind the third stair."
+ },
+ "porter/b0cbb9a86b9e7d8c": {
+  "sig": "[\"The ballroom. He's still in there, the Host. Hasn't left the floor since the band stopped.\", \"worried\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "The ballroom. He's still in there, the Host. Hasn't left the floor since the band stopped."
+ },
+ "porter/b39c8c26654dfcae": {
+  "sig": "[\"It remembers, you see. Hold it up to a clock that remembers too, and you'll see what it saw.\", \"proud\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "It remembers, you see. Hold it up to a clock that remembers too, and you'll see what it saw."
+ },
+ "porter/c5c6027b93f8af29": {
+  "sig": "[\"I'll be at the front desk, should you need me. Do sign the register. It keeps your place.\", \"happy\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "I'll be at the front desk, should you need me. Do sign the register. It keeps your place."
+ },
+ "porter/c7dca086d2894a93": {
+  "sig": "[\"Shall I take your name for the register? It keeps your place in the house.\", \"curious\", {\"blend\": [[\"bm_george\", 1.0]], \"fx\": \"ghost\", \"lang\": \"en-gb\", \"speed\": 0.9}]",
+  "text": "Shall I take your name for the register? It keeps your place in the house."
  }
 }

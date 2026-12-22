@@ -28,6 +28,8 @@ func _ready() -> void:
 	while not gs.ready_to_play: await get_tree().process_frame
 	set_process(true)
 	await run()
+	_log("voice-over: %d lines spoken from recordings, %d narrated, %d without a recording" % [Audio.vo_stats.hits, Audio.vo_stats.narrated, Audio.vo_stats.misses.size()])
+	for m in Audio.vo_stats.misses: _log("   no recording: " + m)
 	_log("DONE objective=%s flags=%d clues=%d collect=%d ach=%d" % [Game.objective(), Save.profile.flags.size(), Save.profile.clues.size(), Save.profile.collectibles.size(), Save.profile.achievements.size()])
 	var f := FileAccess.open(out + "/log.txt", FileAccess.WRITE); f.store_string("\n".join(log_lines))
 	get_tree().quit()

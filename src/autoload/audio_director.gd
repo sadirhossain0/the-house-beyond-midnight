@@ -55,6 +55,7 @@ var _viseme_t := 0.0
 var _narr: AudioStreamPlayer  # the narrator, on its own player so it never cuts a character off
 var _narr_queue: Array = []
 var _narr_last := {}          # text -> time it was last read, so a repeated toast isn't re-read
+var vo_stats := {"hits": 0, "misses": [], "narrated": 0}   # for the automated playthrough
 var world_root: Node3D
 var _rng := RandomNumberGenerator.new()
 
@@ -269,6 +270,9 @@ func speak(char_id: String, text: String, line_id := "") -> float:
 	var vo: AudioStream = _load("res://assets/audio/vo/%s.ogg" % line_id) if line_id != "" else voice_over(char_id, text)
 	if _narr.playing:   # the story comes first: the narrator stops, and reads again afterwards
 		_narr_queue.push_front(_narr.stream); _narr.stop()
+	if Settings.data.audio.get("spoken", "english") == "english":
+		if vo: vo_stats.hits += 1
+		elif vo_stats.misses.size() < 40: vo_stats.misses.append("%s: %s" % [char_id, text.left(60)])
 	if vo:
 		_voice_b.stop(); _voice_queue.clear()
 		_voice_a.stream = vo; _voice_a.pitch_scale = 1.0; _voice_a.play()
@@ -328,6 +332,7 @@ func narrate(text: String) -> void:
 	var vo := voice_over("narrator", text)
 	if vo == null: return
 	_narr_last[text] = now
+	vo_stats.narrated += 1
 	if _narr_queue.size() >= 2: _narr_queue.pop_front()
 	_narr_queue.append(vo)
 
